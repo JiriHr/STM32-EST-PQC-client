@@ -4,6 +4,8 @@ Release/
 build/
 logs/
 .codex/
+.codex
+**/.codex
 **/Debug/
 **/Release/
 
