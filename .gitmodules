@@ -1,3 +1,6 @@
 [submodule "dp-lamassupqc-EST"]
 	path = EST/dp-lamassupqc-EST
 	url = git@github.com:JiriHr/dp-lamassupqc-EST.git
+[submodule "EST/LamassuPQC-EST"]
+	path = EST/LamassuPQC-EST
+	url = ssh://git@ssh.github.com:443/JiriHr/LamassuPQC-EST.git
