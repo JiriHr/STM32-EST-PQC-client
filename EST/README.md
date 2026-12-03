@@ -1,5 +1,17 @@
 # EST STM32 Demo
 
+## Contents
+
+- [Overview](#overview)
+- [Measurement results](#measurement-results): [enrollment latency](#enrollment-latency), [traffic and memory](#traffic-and-memory), [earlier measurements](#earlier-measurements)
+- [Dependencies](#dependencies) and [command reference](#command-reference)
+- [Run the ad-hoc RA](#run-the-ad-hoc-version)
+- [Run Lamassu with ML-DSA-44](#run-the-lamassu-pqc-version) or [ECDSA P-256](#run-the-classical-lamassu-baseline)
+- [Measure a Lamassu run](#measure-a-lamassu-run) and [collect traffic, memory and CA timings](#traffic-memory-and-ca-issuance)
+- [Replug on failure](#replug-on-failure)
+
+## Overview
+
 This project is an STM32WB55 EST client demo with ML-DSA-44 or ECDSA P-256 CSR generation,
 EST enrollment, a UART-to-TCP TLS transport proxy, and two runnable RA paths:
 
@@ -8,6 +20,122 @@ EST enrollment, a UART-to-TCP TLS transport proxy, and two runnable RA paths:
 
 Use `./scripts/est` for normal build, flash, setup, and run tasks. You should
 not need to open STM32CubeIDE for the usual workflow.
+
+## Measurement Results
+
+**The Lamassu rerun recorded 20 complete ECDSA P-256 enrollments and 19 complete ML-DSA-44 enrollments.** Thirty per profile was the target, not the result. The [attempt ledger](docs/measurements/lamassu-rerun-20261126-n30-per-profile/raw/attempts.txt) ends after the ninth success in the second ML-DSA block; the next capture is incomplete. Only successful, finished boots are included. The five-trial pilot is reported separately, not pooled.
+
+[Download all per-trial measurements (CSV)](docs/measurements/measured-trials.csv): 68 completed boots across the comparison and earlier runs. Each row identifies the series and original capture; it includes the recorded device timers in **cycles**, sizes in bytes, clock rate, transport counters, and server timings where available. Blank fields mean a metric was not captured, not zero. The [rerun UART logs](docs/measurements/lamassu-rerun-20261126-n30-per-profile/raw/) and the original [pilot ECDSA](docs/measurements/comparison-20261125-ecdsa.csv) and [pilot ML-DSA](docs/measurements/comparison-20261125-mldsa.csv) CSVs are also available.
+
+### Enrollment latency
+
+Both profiles ran on the same STM32WB55 at 64 MHz with direct HAL randomness, a 115200-baud UART proxy, and the same Lamassu TLS configuration. The measured Debug builds used `-O0` for the application and enrollment C code, Cortex-M4 assembly in the enrollment backends, and `-O2` for the built-in TF-PSA driver used by TLS. This compares **enrollment algorithms**, not classical versus PQ TLS. The pilot ran five resets per profile in sequence; the rerun alternated blocks of ten.
+
+Times are **mean ± sample standard deviation in milliseconds**, converted from the board's DWT counter (64,000 cycles/ms) except for the CA handler. The GET and POST totals each **include** a TLS handshake. The complete CSR time includes key generation, signing, verification, encoding, and in-scope logging. Rows overlap; do not sum them.
+
+| Operation | Pilot ECDSA (5) | Pilot ML-DSA (5) | Rerun ECDSA (20) | Rerun ML-DSA (19) |
+| --- | ---: | ---: | ---: | ---: |
+| Device key generation | 6.099 ± <0.001 | 161.080 ± 8.008 | 6.100 ± 0.001 | 159.798 ± 4.735 |
+| CSR signing | 7.184 ± 0.001 | 1,003.252 ± 522.221 | 7.184 ± 0.001 | 952.418 ± 776.347 |
+| Local CSR verification | 19.207 ± 0.181 | 249.328 ± 0.576 | 19.355 ± 0.135 | 248.707 ± 0.538 |
+| Complete CSR generation | 129.042 ± 0.185 | 1,517.464 ± 517.951 | 129.193 ± 0.134 | 1,464.741 ± 774.616 |
+| GET /cacerts, including TLS | 1,760.082 ± 2.165 | 2,573.206 ± 2.287 | 1,759.231 ± 1.344 | 2,565.683 ± 2.019 |
+| TLS handshake for GET | 1,212.659 ± 1.288 | 1,207.501 ± 1.044 | 1,213.171 ± 1.009 | 1,207.346 ± 1.200 |
+| POST /simpleenroll, including TLS | 1,804.808 ± 1.228 | 3,196.165 ± 2.135 | 1,805.365 ± 1.250 | 3,188.978 ± 2.712 |
+| TLS handshake for POST | 1,210.330 ± 0.879 | 1,206.939 ± 1.530 | 1,211.498 ± 1.348 | 1,206.519 ± 1.312 |
+| Enrollment response base64 decode | 3.178 ± 0.004 | 17.248 ± 0.113 | 3.173 ± 0.006 | 17.318 ± 0.016 |
+| Locate certificate in CMS | 1.539 ± 0.029 | 0.591 ± 0.001 | 1.534 ± 0.021 | 0.591 ± 0.001 |
+| CA issuance handler (server clock) | 12.633 ± 2.401 | 14.042 ± 6.423 | n/a | n/a |
+
+In the rerun, ML-DSA signing had a **680 ms median** and ranged from **302 to 2,727 ms**; ECDSA's median was **7.184 ms** (7.182 to 7.186 ms). The GET handshake means, by contrast, were within 6 ms. The CA row measures Lamassu's issuance handler, not bare signing. No matching server access log was retained in the rerun directory, so its CA times are not inferred from board timings.
+
+<details>
+<summary>Transport, encoding and post-enrollment CMS timings (mean ms)</summary>
+
+| Operation | Pilot ECDSA (5) | Pilot ML-DSA (5) | Rerun ECDSA (20) | Rerun ML-DSA (19) |
+| --- | ---: | ---: | ---: | ---: |
+| Fetch TLS server certificate via proxy | 129.3 | 129.9 | 131.6 | 131 |
+| Connect transport for GET | 39.1 | 39 | 38.9 | 38.8 |
+| GET handshake: send callback | 22.2 | 22.2 | 22.2 | 22.2 |
+| GET handshake: receive callback | 295.3 | 294.4 | 293.6 | 293.1 |
+| Read GET response | 347.4 | 1,165.6 | 346.2 | 1,158.5 |
+| Construct CSR request info | 3 | 3.2 | 3 | 3.2 |
+| Assemble signed CSR | 2.7 | 3.1 | 2.7 | 3.1 |
+| Base64-encode CSR | 0.3 | 5.1 | 0.3 | 5.1 |
+| Connect transport for POST | 39.2 | 39 | 39 | 38.9 |
+| POST handshake: send callback | 22.2 | 22.2 | 22.2 | 22.2 |
+| POST handshake: receive callback | 294.2 | 294.6 | 293.7 | 293.5 |
+| Send POST body | 28.7 | 458.4 | 28.7 | 458.4 |
+| Read POST response | 341.2 | 1,305.8 | 340.8 | 1,299.2 |
+| CMS SignedData self-test | 1,716.4 | 1,419.8 | 1,105 | 1,585.4 |
+| CMS EnvelopedData self-test | 223.3 | 223.3 | 223.3 | 223.7 |
+| All CMS self-tests | 1,953.7 | 1,657.1 | 1,342.4 | 1,823.1 |
+
+Both images still run the ML-DSA SignedData and ML-KEM/AES-GCM EnvelopedData self-tests **after** enrollment. Their times are not part of either EST request. The CSV includes their individual cryptographic operations.
+
+</details>
+
+### Traffic and memory
+
+DER sizes, traffic and counts are means per successful enrollment. Each boot made two HTTP requests over two TLS connections. TLS bytes include headers and handshake traffic but exclude UART headers, diagnostics, TCP/IP headers and the proxy's separate certificate fetch. A UART frame is not necessarily a TLS record.
+
+| Quantity | Pilot ECDSA (5) | Pilot ML-DSA (5) | Rerun ECDSA (20) | Rerun ML-DSA (19) |
+| --- | ---: | ---: | ---: | ---: |
+| CSR DER | 208.8 | 3,807 | 209.2 | 3,807 |
+| Issued certificate DER | 750 | 4,283.4 | 749.4 | 4,283.5 |
+| GET: TLS bytes sent | 414 | 414 | 414 | 414 |
+| GET: TLS bytes received | 2,175 | 6,635 | 2,172.2 | 6,627.7 |
+| POST: TLS bytes sent | 819 | 5,616 | 819 | 5,616 |
+| POST: TLS bytes received | 2,117.8 | 7,008.8 | 2,112.4 | 7,007.1 |
+| Total bytes sent | 1,233 | 6,030 | 1,233 | 6,030 |
+| Total records sent | 13 | 13 | 13 | 13 |
+| Total UART payload frames sent | 13 | 17 | 13 | 17 |
+| Total bytes received | 4,292.8 | 13,643.8 | 4,284.6 | 13,634.8 |
+| Total records received | 20 | 24 | 20 | 24 |
+| Total UART payload frames received | 8 | 17 | 8 | 17 |
+| Peak heap, enrollment (B) | 57,208 | 73,624 | 57,196 | 73,612 |
+| Peak stack, enrollment (B) | 7,460 | 8,332 | 7,460 | 8,332 |
+| Peak heap, including CMS self-tests (B) | 57,208 | 73,624 | 57,196 | 73,612 |
+| Peak stack, including CMS self-tests (B) | 8,444 | 8,444 | 8,444 | 8,444 |
+| Programmed flash (B) | 280,664 | 269,952 | 280,664 | 269,952 |
+| Static RAM: .data + .bss (B) | 83,540 | 89,668 | 83,540 | 89,668 |
+
+The rerun exchanged **5,518 TLS bytes** per ECDSA enrollment versus **19,665** for ML-DSA on average (3.56×). Flash and static RAM are properties of the [two firmware images](docs/measurements/lamassu-rerun-20261126-n30-per-profile/raw/images.sha256), not averages. Heap and stack values are the largest observed high-water marks, not worst-case bounds. The ECDSA image adds the P-256 backend while retaining the shared PQC self-tests; its larger flash size is not a comparison of standalone signature libraries.
+
+### Earlier measurements
+
+These ad-hoc RA and Lamassu ML-DSA runs predate the side-by-side comparison. They show why the roughly 7.7-second TLS handshake was investigated. Values are **mean ms within each series**, not pooled across builds or servers. The ad-hoc RA returns a structural test certificate; its issuance time is not a Lamassu CA benchmark.
+
+| Series (capture ID) | Boots | GET handshake | POST handshake | GET total | Complete CSR | POST total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `adhoc-measure-20260517-191728` | 1 | 7,727.8 | 7,761.7 | 8,389.2 | 3,699.0 | 10,071.9 |
+| `adhoc-measure-20261125-091536` | 1 | 7,729.0 | 7,739.5 | 8,358.7 | 861.8 | 9,933.2 |
+| `lamassu-measure-20261125-094355` | 1 | 7,703.7 | 7,705.2 | 9,239.5 | 2,232.0 | 9,936.4 |
+| `lamassu-measure-20261125-095232` | 1 | 1,262.9 | 1,260.3 | 2,805.3 | 821.4 | 3,479.5 |
+| `lamassu-repeat-20261125-143720` | 5 | 1,260.9 | 1,258.6 | 2,803.8 | 1,970.9 | 3,475.3 |
+| `lamassu-repeat-20261125-150420` | 5 | 1,261.1 | 1,258.9 | 2,830.5 | 1,686.9 | 3,509.8 |
+| `lamassu-repeat-20261125-150629` | 5 | 1,211.2 | 1,210.9 | 2,575.1 | 1,453.5 | 3,198.8 |
+
+<details>
+<summary>Ad-hoc RA: device and server measurements for the two individual runs</summary>
+
+| Operation | May 17 (ms) | Nov 25 (ms) |
+| --- | ---: | ---: |
+| Device key generation | 154.423 | 159.192 |
+| Device CSR signing | 3,144.686 | 301.696 |
+| Device CSR signature verification | 247.302 | 248.344 |
+| Build structural test certificate (Python RA) | 0.526 | 0.174 |
+| Base64-decode enrollment response | 122.691 | 122.692 |
+| Locate certificate in CMS | 0.582 | 0.581 |
+| CMS SignedData self-test | 1,069.837 | 1,297.612 |
+| CMS EnvelopedData self-test | 224.517 | 224.507 |
+
+Both CSRs were 3,807 bytes DER; both returned certificates were 3,883 bytes DER.
+These are individual observations, not estimates of typical signing latency.
+
+</details>
+
+The final resource series above (`150629`, n = 5) measured **162.778 ± 5.387 ms** for device key generation and **16.292 ± 5.742 ms** for the CA handler. Its earlier firmware image used **269,896 B flash** and **89,668 B static RAM**; heap peaked at **73,620 B** and stack at **8,332 B** through enrollment (**8,444 B** after CMS), leaving **24,864 B** of observed headroom. It sent **6,030 TLS bytes** and received **13,635–13,640** per enrollment. See the [original resource CSV](docs/measurements/lamassu-resources-20261125.csv) and [thesis memory table](docs/measurements/section-5-2-memory.tex) for the individual trials and linker limits.
 
 ## Dependencies
 
@@ -225,7 +353,7 @@ python3 tools/lamassu_resources.py --algorithm ecdsa /tmp/lamassu.log logs/p256-
 
 For ML-DSA, flash `--profile lamassu` using the build/flash commands above,
 then use `--profile lamassu`, `--algorithm mldsa`, and new output paths in
-the trial and report commands. See the [30-trial-per-profile rerun and raw data](docs/measurements/lamassu-rerun-20261126-n30-per-profile/)
+the trial and report commands. See the [partial rerun and raw data](docs/measurements/lamassu-rerun-20261126-n30-per-profile/raw/)
 or the [five-trial pilot comparison](docs/measurements/lamassu-classic-comparison.md).
 
 ### Measure a Lamassu run
