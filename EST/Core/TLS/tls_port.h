@@ -3,10 +3,12 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include "tls_wire_meter.h"
 
 typedef struct
 {
     int connected;
+    tls_wire_meter_t tx, rx;
 } tls_socket_t;
 
 int tls_port_connect(tls_socket_t *sock, const char *host, uint16_t port);

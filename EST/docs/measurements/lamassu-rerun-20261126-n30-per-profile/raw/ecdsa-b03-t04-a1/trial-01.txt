@@ -1,0 +1,270 @@
+[est] checking Lamassu at http://127.0.0.1:8080
+[est] if this run stalls or fails after a previous run, unplug and reconnect the board USB cable, then rerun
+[est] writing Lamassu measurements to /home/jhrach/Desktop/EST/EST/docs/measurements/lamassu-rerun-20261126-n30-per-profile/raw/ecdsa-b03-t04-a1/trial-01.jsonl
+[est] starting UART proxy: /home/jhrach/.pyenv/versions/EST/bin/python3 /home/jhrach/Desktop/EST/EST/EST_Python/EST_networking.py --baudrate 115200 --measure-log /home/jhrach/Desktop/EST/EST/docs/measurements/lamassu-rerun-20261126-n30-per-profile/raw/ecdsa-b03-t04-a1/trial-01.jsonl --port /dev/ttyACM0
+Proxy started on /dev/ttyACM0 @ 115200
+MEASURE meta cycle_counter DWT
+MEASURE meta hclk_hz 64000000
+Starting EST test...
+EST profile: lamassu-ecdsa-p256
+EST APS/DMS ID: p256-ec-est-dms
+TLS client certificate: disabled
+Acquiring TLS server certificate via UART proxy...
+tls_port_fetch_server_cert(): host=localhost port=8443
+Sending CERT command over UART
+Fetched server certificate from localhost:8443 (599 bytes)
+Proxy cert reply OK, payload 599 bytes
+MEASURE cycles fetch_tls_server_cert 8483358
+MEASURE size tls_server_cert_pem 599
+TLS server certificate acquired (599 bytes)
+
+=== STEP 1: GET cacerts ===
+EST request start
+  host=localhost
+  port=8443
+  method=GET
+  path=/api/dmsmanager/.well-known/est/p256-ec-est-dms/cacerts
+  body_len=0
+Parsing CA certificate...
+MEASURE cycles x509_parse_ca_cacerts 217502
+Connecting via transport...
+tls_port_connect(): host=localhost port=8443
+Sending CONNECT command over UART
+Proxy reply raw: OK
+
+MEASURE cycles transport_connect_cacerts 2470915
+Configuring TLS...
+TLS server certificate verification: REQUIRED
+MEASURE cycles tls_config_cacerts 305990
+Starting TLS handshake with localhost:8443
+[est] Lamassu board services are running. Press Ctrl+C to stop.
+tls_port_recv: framed payload 684 bytes
+tls_port_recv: framed payload 51 bytes
+TLS handshake OK
+MEASURE cycles tls_handshake_cacerts 77531417
+MEASURE cycles tls_handshake_send_cacerts 1421473
+MEASURE cycles tls_handshake_recv_cacerts 18753771
+Certificate verification OK
+Sending HTTP request headers...
+MEASURE cycles http_send_headers_cacerts 1066747
+HTTP request sent
+tls_port_recv: framed payload 1024 bytes
+tls_port_recv: framed payload 412 bytes
+Peer closed the TLS connection cleanly
+MEASURE cycles http_read_response_cacerts 22141614
+MEASURE size cacerts_http_response 1347
+HTTP status code: 200
+HTTP headers:
+HTTP/1.1 200 OK
+Content-Length: 1154
+Content-Transfer-Encoding: base64
+Content-Type: application/pkcs7-mime; smime-type=certs-only
+Date: Thu, 26 Nov 2026 03:58:57 GMT
+Connection: close
+
+MEASURE size cacerts_http_body 1154
+HTTP body length: 1154 bytes
+MEASURE size tls_tx_cacerts 414
+MEASURE meta tls_tx_records_cacerts 6
+MEASURE meta tls_tx_frames_cacerts 6
+MEASURE meta tls_tx_partial_cacerts 0
+MEASURE size tls_rx_cacerts 2171
+MEASURE meta tls_rx_records_cacerts 10
+MEASURE meta tls_rx_frames_cacerts 4
+MEASURE meta tls_rx_partial_cacerts 0
+MEASURE cycles est_get_cacerts_total 112442653
+MEASURE size cacerts_body 1154
+est_client_get_cacerts OK, body length = 1154 bytes
+cacerts body (1154 bytes, showing 128):
+4D 49 49 44 52 51 59 4A 4B 6F 5A 49 68 76 63 4E 
+41 51 63 43 6F 49 49 44 4E 6A 43 43 41 7A 49 43 
+41 51 45 78 41 44 41 4C 42 67 6B 71 68 6B 69 47 
+39 77 30 42 42 77 47 67 67 67 4D 59 4D 49 49 44 
+46 44 43 43 41 72 71 67 41 77 49 42 0D 0A 41 67 
+49 52 41 49 65 70 71 61 46 61 4E 53 57 54 47 44 
+37 6F 34 54 65 38 49 65 63 77 43 67 59 49 4B 6F 
+5A 49 7A 6A 30 45 41 77 49 77 48 54 45 62 4D 42 
+
+=== STEP 2: GENERATE CSR ===
+MEASURE cycles ecdsa_keypair 390399
+MEASURE size ecdsa_public_key 65
+MEASURE size ecdsa_secret_key 32
+CSR CRI generated (120 bytes)
+MEASURE cycles csr_cri_build 194737
+MEASURE size csr_cri 120
+MEASURE cycles ecdsa_sign_csr 459816
+MEASURE size ecdsa_signature 64
+ECDSA signature ready (64 bytes)
+MEASURE cycles ecdsa_verify_csr 1244563
+ECDSA local verification OK
+CSR assembled (209 bytes)
+MEASURE cycles csr_assemble 172721
+MEASURE size csr_der 209
+CSR DER ready (209 bytes)
+CSR DER (209 bytes, showing 128):
+30 81 CE 30 76 02 01 00 30 14 31 12 30 10 06 03 
+55 04 03 0C 09 64 65 76 69 63 65 2D 30 32 30 59 
+30 13 06 07 2A 86 48 CE 3D 02 01 06 08 2A 86 48 
+CE 3D 03 01 07 03 42 00 04 D8 80 CD 5B 34 F1 39 
+95 32 11 7D 67 62 F6 D7 0F 54 83 1E 5C 79 88 8F 
+BF A1 82 67 46 E8 77 A5 2E 38 CE 56 9C EF F5 EC 
+17 55 15 A5 D2 72 2A 05 3E 39 E5 87 16 54 31 6F 
+0E BC 3F CB 5F 5A B1 16 16 A0 00 30 0A 06 08 2A 
+MEASURE cycles csr_base64_encode 18026
+MEASURE size csr_base64 280
+MEASURE cycles csr_generation_total 8274344
+CSR base64 ready (280 bytes)
+
+=== STEP 3: POST simpleenroll ===
+EST request start
+  host=localhost
+  port=8443
+  method=POST
+  path=/api/dmsmanager/.well-known/est/p256-ec-est-dms/simpleenroll
+  body_len=280
+Parsing CA certificate...
+MEASURE cycles x509_parse_ca_simpleenroll 215150
+Connecting via transport...
+tls_port_connect(): host=localhost port=8443
+Sending CONNECT command over UART
+Proxy reply raw: OK
+
+MEASURE cycles transport_connect_simpleenroll 2512305
+Configuring TLS...
+TLS server certificate verification: REQUIRED
+MEASURE cycles tls_config_simpleenroll 305647
+Starting TLS handshake with localhost:8443
+tls_port_recv: framed payload 685 bytes
+tls_port_recv: framed payload 51 bytes
+TLS handshake OK
+MEASURE cycles tls_handshake_simpleenroll 77396086
+MEASURE cycles tls_handshake_send_simpleenroll 1421468
+MEASURE cycles tls_handshake_recv_simpleenroll 18759138
+Certificate verification OK
+Sending HTTP request headers...
+MEASURE cycles http_send_headers_simpleenroll 1615894
+Sending HTTP request body (280 bytes)...
+MEASURE cycles http_send_body_simpleenroll 1837474
+HTTP request sent
+tls_port_recv: framed payload 1024 bytes
+tls_port_recv: framed payload 350 bytes
+Peer closed the TLS connection cleanly
+MEASURE cycles http_read_response_simpleenroll 21761083
+MEASURE size simpleenroll_http_response 1285
+HTTP status code: 200
+HTTP headers:
+HTTP/1.1 200 OK
+Content-Length: 1092
+Content-Transfer-Encoding: base64
+Content-Type: application/pkcs7-mime; smime-type=certs-only
+Date: Thu, 26 Nov 2026 03:58:59 GMT
+Connection: close
+
+MEASURE size simpleenroll_http_body 1092
+HTTP body length: 1092 bytes
+MEASURE size tls_tx_simpleenroll 819
+MEASURE meta tls_tx_records_simpleenroll 7
+MEASURE meta tls_tx_frames_simpleenroll 7
+MEASURE meta tls_tx_partial_simpleenroll 0
+MEASURE size tls_rx_simpleenroll 2110
+MEASURE meta tls_rx_records_simpleenroll 10
+MEASURE meta tls_rx_frames_simpleenroll 4
+MEASURE meta tls_rx_partial_simpleenroll 0
+MEASURE cycles est_simpleenroll_total 115367493
+MEASURE size simpleenroll_body 1092
+est_client_simpleenroll OK, PKCS#7 length = 1092 bytes
+simpleenroll body (1092 bytes, showing 128):
+4D 49 49 44 47 67 59 4A 4B 6F 5A 49 68 76 63 4E 
+41 51 63 43 6F 49 49 44 43 7A 43 43 41 77 63 43 
+41 51 45 78 41 44 41 4C 42 67 6B 71 68 6B 69 47 
+39 77 30 42 42 77 47 67 67 67 4C 74 4D 49 49 43 
+36 54 43 43 41 6F 2B 67 41 77 49 42 0D 0A 41 67 
+49 51 55 5A 70 4C 45 6C 33 46 48 30 39 72 35 6B 
+59 55 47 48 76 39 78 6A 41 4B 42 67 67 71 68 6B 
+6A 4F 50 51 51 44 41 6A 41 64 4D 52 73 77 47 51 
+MEASURE cycles cms_response_base64_decode 202867
+MEASURE size cms_der 798
+Decoded EST PKCS#7/CMS length: 798 bytes
+decoded CMS body (798 bytes, showing 96):
+30 82 03 1A 06 09 2A 86 48 86 F7 0D 01 07 02 A0 
+82 03 0B 30 82 03 07 02 01 01 31 00 30 0B 06 09 
+2A 86 48 86 F7 0D 01 07 01 A0 82 02 ED 30 82 02 
+E9 30 82 02 8F A0 03 02 01 02 02 10 51 9A 4B 12 
+5D C5 1F 4F 6B E6 46 14 18 7B FD C6 30 0A 06 08 
+2A 86 48 CE 3D 04 03 02 30 1D 31 1B 30 19 06 03 
+MEASURE cycles cms_find_certificate 98438
+MEASURE size issued_cert_der 749
+Found DER certificate at offset 45, length 749 bytes
+
+=== EXTRACTED CERTIFICATE INFO ===
+cert. version     : 3
+serial number     : 51:9A:4B:12:5D:C5:1F:4F:6B:E6:46:14:18:7B:FD:C6
+issuer name       : CN=ECDSA P-256 EST CA
+subject name      : CN=device-02
+issued  on        : 2026-11-26 03:58:59
+expires on        : 2026-11-26 04:58:59
+signed using      : ECDSA with SHA256
+EC key size       : 256 bits
+
+=== EXTRACTED CERTIFICATE PEM ===
+-----BEGIN CERTIFICATE-----
+MIIC6TCCAo+gAwIBAgIQUZpLEl3FH09r5kYUGHv9xjAKBggqhkjOPQQDAjAdMRsw
+GQYDVQQDExJFQ0RTQSBQLTI1NiBFU1QgQ0EwHhcNMjYxMTI2MDM1ODU5WhcNMjYx
+MTI2MDQ1ODU5WjAUMRIwEAYDVQQDEwlkZXZpY2UtMDIwWTATBgcqhkjOPQIBBggq
+hkjOPQMBBwNCAATYgM1bNPE5lTIRfWdi9tcPVIMeXHmIj7+hgmdG6HelLjjOVpzv
+9ewXVRWl0nIqBT455YcWVDFvDrw/y19asRYWo4IBuDCCAbQwKQYDVR0OBCIEIJwT
+ACMBlDyL+9gwtK4wxSh4VuadEQT5+K+z2eIEePMqMCsGA1UdIwQkMCKAICnmaFFe
+gyfG5Kp6+x8MB/eIHPyaQBNX9qG+KtqBxNoYMHMGCCsGAQUFBwEBBGcwZTA0Bggr
+BgEFBQcwAYYoaHR0cDovL2Rldi5sYW1hc3N1LnRlc3Q6ODA4MC9hcGkvdmEvb2Nz
+cDAtBggrBgEFBQcwAYYhaHR0cDovL2xvY2FsaG9zdDo4MDgwL2FwaS92YS9vY3Nw
+MIHkBgNVHR8EgdwwgdkwbqBsoGqGaGh0dHA6Ly9kZXYubGFtYXNzdS50ZXN0Ojgw
+ODAvYXBpL3ZhL2NybC8yOWU2Njg1MTVlODMyN2M2ZTRhYTdhZmIxZjBjMDdmNzg4
+MWNmYzlhNDAxMzU3ZjZhMWJlMmFkYTgxYzRkYTE4MGegZaBjhmFodHRwOi8vbG9j
+YWxob3N0OjgwODAvYXBpL3ZhL2NybC8yOWU2Njg1MTVlODMyN2M2ZTRhYTdhZmIx
+ZjBjMDdmNzg4MWNmYzlhNDAxMzU3ZjZhMWJlMmFkYTgxYzRkYTE4MAoGCCqGSM49
+BAMCA0gAMEUCIHTlBQRVQO3v/0ubMpybsQOI9o21iQHpUJLYHAYG0pAQAiEAwyGo
+jNwOA01jKmEhPKXvam7UHRownPnqPxrYFJZ7us8=
+-----END CERTIFICATE-----
+MEASURE size est_stack_high_water 7436
+MEASURE size est_heap_high_water 57196
+MEASURE size est_unmarked_gap 48424
+
+=== STEP 4: CMS PQC self-tests ===
+MEASURE cycles cms_signed_mldsa_keypair 10801215
+MEASURE cycles cms_signed_mldsa_sign 31357973
+MEASURE size cms_signed_mldsa_signature 2420
+MEASURE cycles cms_signed_assemble 11912
+MEASURE size cms_signed_der 2553
+MEASURE cycles cms_signed_parse_signature 17566
+MEASURE cycles cms_signed_mldsa_verify 15121867
+MEASURE cycles cms_signed_total 59220784
+CMS SignedData ML-DSA-44 self-test OK (cms_der=2553 sig=2420)
+MEASURE cycles cms_enveloped_mlkem_keypair 2323383
+MEASURE size mlkem_public_key 800
+MEASURE size mlkem_secret_key 1632
+MEASURE cycles cms_enveloped_mlkem_encapsulate 2365555
+MEASURE size mlkem_ciphertext 768
+MEASURE size mlkem_shared_secret 32
+MEASURE cycles cms_enveloped_kdf_originator 544649
+MEASURE cycles cms_enveloped_aes_gcm_encrypt 21080
+MEASURE size cms_enveloped_encrypted_content 48
+MEASURE cycles cms_enveloped_aes_gcm_params 1418
+MEASURE cycles cms_enveloped_assemble 12668
+MEASURE size cms_enveloped_der 969
+MEASURE cycles cms_enveloped_parse_ciphertext 2042
+MEASURE cycles cms_enveloped_parse_encrypted_content 23275
+MEASURE cycles cms_enveloped_mlkem_decapsulate 2454684
+MEASURE cycles cms_enveloped_kdf_recipient 544802
+MEASURE cycles cms_enveloped_aes_gcm_decrypt 21280
+ML-KEM-512 keypair OK (pk=800 sk=1632)
+ML-KEM-512 encapsulation/decapsulation OK (ct=768 ss=32)
+CMS EnvelopedData ML-KEM-512 + AES-128-GCM self-test OK (cms_der=969 payload=32 encrypted=48)
+MEASURE cycles cms_enveloped_total 14292799
+MEASURE cycles cms_pqc_self_tests_total 74411248
+MEASURE size full_stack_high_water 8444
+MEASURE size full_heap_high_water 57196
+MEASURE size full_unmarked_gap 47416
+
+EST test finished
+[est] interrupted
+[est] stopping UART proxy

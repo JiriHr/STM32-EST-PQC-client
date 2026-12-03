@@ -1,0 +1,6 @@
+trial,http_requests,cacerts_tx_bytes,cacerts_tx_records,cacerts_tx_frames,cacerts_rx_bytes,cacerts_rx_records,cacerts_rx_frames,simpleenroll_tx_bytes,simpleenroll_tx_records,simpleenroll_tx_frames,simpleenroll_rx_bytes,simpleenroll_rx_records,simpleenroll_rx_frames,total_tx_bytes,total_tx_records,total_tx_frames,total_rx_bytes,total_rx_records,total_rx_frames,est_stack_high_water,est_heap_high_water,est_unmarked_gap,full_stack_high_water,full_heap_high_water,full_unmarked_gap,hclk_hz,keygen_cycles,keygen_ms,ca_issuance_ms
+trial-01,2,414,6,6,6630,12,8,5616,7,11,7005,12,9,6030,13,17,13635,24,17,8332,73620,24976,8444,73620,24864,64000000,10646027,166.344171875,22.081553
+trial-02,2,414,6,6,6630,12,8,5616,7,11,7010,12,9,6030,13,17,13640,24,17,8332,73620,24976,8444,73620,24864,64000000,10722788,167.5435625,22.019024
+trial-03,2,414,6,6,6629,12,8,5616,7,11,7010,12,9,6030,13,17,13639,24,17,8332,73620,24976,8444,73620,24864,64000000,9884866,154.45103125,15.35199
+trial-04,2,414,6,6,6629,12,8,5616,7,11,7011,12,9,6030,13,17,13640,24,17,8332,73620,24976,8444,73620,24864,64000000,10570007,165.156359375,8.912075
+trial-05,2,414,6,6,6629,12,8,5616,7,11,7010,12,9,6030,13,17,13639,24,17,8332,73620,24976,8444,73620,24864,64000000,10265343,160.395984375,13.094229

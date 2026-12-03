@@ -181,6 +181,30 @@ static int ssl_write_all(mbedtls_ssl_context *ssl,
     return 0;
 }
 
+typedef struct {
+    tls_socket_t *socket;
+    uint32_t send_cycles;
+    uint32_t recv_cycles;
+} handshake_io_t;
+
+static int handshake_send(void *ctx, const unsigned char *buf, size_t len)
+{
+    handshake_io_t *io = ctx;
+    uint32_t start = est_measure_start();
+    int ret = tls_port_send(io->socket, buf, len);
+    io->send_cycles += est_measure_elapsed(start);
+    return ret;
+}
+
+static int handshake_recv(void *ctx, unsigned char *buf, size_t len)
+{
+    handshake_io_t *io = ctx;
+    uint32_t start = est_measure_start();
+    int ret = tls_port_recv(io->socket, buf, len);
+    io->recv_cycles += est_measure_elapsed(start);
+    return ret;
+}
+
 static int est_https_request(const char *host,
                              uint16_t port,
                              const char *path,
@@ -206,6 +230,7 @@ static int est_https_request(const char *host,
     int status_code;
 
     tls_socket_t sock = {0};
+    handshake_io_t io = { .socket = &sock };
 
     mbedtls_x509_crt cacert;
     mbedtls_x509_crt client_cert;
@@ -347,7 +372,7 @@ static int est_https_request(const char *host,
         goto cleanup;
     }
 
-    mbedtls_ssl_set_bio(&ssl, &sock, tls_port_send, tls_port_recv, NULL);
+    mbedtls_ssl_set_bio(&ssl, &io, handshake_send, handshake_recv, NULL);
     est_measure_cycles2("tls_config", measure_op, est_measure_elapsed(measure_start));
 
     printf("Starting TLS handshake with %s:%u\r\n", host, (unsigned) port);
@@ -357,8 +382,12 @@ static int est_https_request(const char *host,
         ret = mbedtls_ssl_handshake(&ssl);
 
         if (ret == 0) {
+            uint32_t total = est_measure_elapsed(measure_start);
+            mbedtls_ssl_set_bio(&ssl, &sock, tls_port_send, tls_port_recv, NULL);
             printf("TLS handshake OK\r\n");
-            est_measure_cycles2("tls_handshake", measure_op, est_measure_elapsed(measure_start));
+            est_measure_cycles2("tls_handshake", measure_op, total);
+            est_measure_cycles2("tls_handshake_send", measure_op, io.send_cycles);
+            est_measure_cycles2("tls_handshake_recv", measure_op, io.recv_cycles);
             break;
         }
 
@@ -541,6 +570,17 @@ static int est_https_request(const char *host,
     ret = 0;
 
 cleanup:
+    if (ret == 0) {
+        const tls_wire_meter_t *meters[] = { &sock.tx, &sock.rx };
+        for (unsigned i = 0; i < 2; ++i) {
+            const tls_wire_meter_t *m = meters[i];
+            const char *dir = i == 0 ? "tx" : "rx";
+            printf("MEASURE size tls_%s_%s %lu\r\n", dir, measure_op, (unsigned long)m->bytes);
+            printf("MEASURE meta tls_%s_records_%s %lu\r\n", dir, measure_op, (unsigned long)m->records);
+            printf("MEASURE meta tls_%s_frames_%s %lu\r\n", dir, measure_op, (unsigned long)m->frames);
+            printf("MEASURE meta tls_%s_partial_%s %u\r\n", dir, measure_op, m->header_used != 0);
+        }
+    }
     mbedtls_ssl_free(&ssl);
     mbedtls_ssl_config_free(&conf);
     mbedtls_pk_free(&client_key);

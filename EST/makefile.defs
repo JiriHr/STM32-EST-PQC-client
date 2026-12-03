@@ -1,0 +1,15 @@
+# Cube-generated builds include this file before expanding the ELF link rule.
+# Only enrollments using the classic profile link the uploaded P-256 backend.
+ifneq (,$(findstring -DEST_TARGET_PROFILE=EST_TARGET_LAMASSU_ECDSA,$(file <Core/Src/subdir.mk)))
+P256_DIR := ../Core/Middlewares/ECDSA
+P256_FLAGS := -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -O0 -g3 -ffunction-sections -fdata-sections
+USER_OBJS += est-p256.o est-p256-asm.o
+est-p256.o: $(P256_DIR)/p256-cortex-m4.c $(P256_DIR)/p256-cortex-m4.h $(P256_DIR)/p256-cortex-m4-config.h
+	arm-none-eabi-gcc $(P256_FLAGS) -c $< -o $@
+est-p256-asm.o: $(P256_DIR)/p256-cortex-m4-asm-gcc.S $(P256_DIR)/p256-cortex-m4-config.h
+	arm-none-eabi-gcc $(P256_FLAGS) -c $< -o $@
+endif
+clean: clean-est-p256
+.PHONY: clean-est-p256
+clean-est-p256:
+	$(RM) est-p256.o est-p256-asm.o

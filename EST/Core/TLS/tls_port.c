@@ -226,6 +226,7 @@ int tls_port_send(void *ctx, const unsigned char *buf, size_t len)
             return MBEDTLS_ERR_NET_SEND_FAILED;
         }
 
+        tls_wire_frame(&sock->tx, buf + written, chunk);
         written += chunk;
     }
 
@@ -288,6 +289,7 @@ int tls_port_recv(void *ctx, unsigned char *buf, size_t len)
         }
 
         frame_len = payload_len;
+        tls_wire_frame(&sock->rx, frame_buf, frame_len);
         frame_off = 0;
 
         printf("tls_port_recv: framed payload %u bytes\r\n", (unsigned) frame_len);

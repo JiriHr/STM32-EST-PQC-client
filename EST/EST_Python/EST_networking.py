@@ -382,7 +382,8 @@ while True:
                     handle_uart_frame(first[0])
                 except Exception as e:
                     print("UART frame handling failed:", e)
-                time.sleep(0.01)
+                if first[0] != UART_FRAME_LOG:
+                    time.sleep(0.01)
                 continue
 
             cmd, line = read_command_line(first)
@@ -410,7 +411,8 @@ while True:
             except Exception as e:
                 print("UART frame handling failed:", e)
                 close_socket(notify_uart=True)
-            time.sleep(0.01)
+            if first[0] != UART_FRAME_LOG:
+                time.sleep(0.01)
             continue
 
         if first in (b"C",):

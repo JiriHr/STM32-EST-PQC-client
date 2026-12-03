@@ -23,11 +23,28 @@
 /* Includes */
 #include <errno.h>
 #include <stdint.h>
+#include "est_memory.h"
 
 /**
  * Pointer to the current high watermark of the heap usage
  */
 static uint8_t *__sbrk_heap_end = NULL;
+static uintptr_t heap_peak;
+
+void est_memory_snapshot(size_t *heap_bytes, size_t *stack_bytes, size_t *gap_bytes)
+{
+  extern uint8_t _end, _estack;
+  uintptr_t base = (uintptr_t)&_end;
+  uintptr_t top = (uintptr_t)&_estack;
+  uintptr_t high = heap_peak ? heap_peak : base;
+  uintptr_t first = (high + 3U) & ~(uintptr_t)3U;
+  uintptr_t p = first;
+  while (p < top && *(volatile const uint32_t *)p == 0xa5371bc9U)
+    p += 4;
+  *heap_bytes = high - base;
+  *stack_bytes = top - p;
+  *gap_bytes = p - first;
+}
 
 /**
  * @brief _sbrk() allocates memory to the newlib heap and is used by malloc
@@ -74,6 +91,8 @@ void *_sbrk(ptrdiff_t incr)
 
   prev_heap_end = __sbrk_heap_end;
   __sbrk_heap_end += incr;
+  if ((uintptr_t)__sbrk_heap_end > heap_peak)
+    heap_peak = (uintptr_t)__sbrk_heap_end;
 
   return (void *)prev_heap_end;
 }

@@ -37,13 +37,14 @@
 #include "csr_gen.h"
 #include "cms_pqc.h"
 #include "est_measure.h"
+#include "est_memory.h"
 #include "tls_port.h"
 
 #include "mbedtls/base64.h"
 #include "mbedtls/x509_crt.h"
 #include "mbedtls/error.h"
 
-#include "../Middlewares/PQC/ml-dsa-44/m4fstack/ml-dsa-44-api.h"
+#include "enrollment_signer.h"
 #include "../Middlewares/PQC/common/randombytes_stm32.h"
 /* USER CODE END Includes */
 
@@ -54,17 +55,15 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-#define EST_TARGET_ADHOC_RA                 1
-#define EST_TARGET_LAMASSU_PQC_MLDSA44      2
-
-#ifndef EST_TARGET_PROFILE
-#define EST_TARGET_PROFILE                  EST_TARGET_ADHOC_RA
-#endif
 
 #define EST_HOST                            "localhost"
 #define EST_PORT                            8443
 #define EST_BASE_PATH                       "/api/dmsmanager/.well-known/est/"
+#if EST_CLASSIC
+#define EST_DEVICE_COMMON_NAME              "device-02"
+#else
 #define EST_DEVICE_COMMON_NAME              "device-01"
+#endif
 
 #if EST_TARGET_PROFILE == EST_TARGET_ADHOC_RA
 #define EST_PROFILE_NAME                    "ad-hoc-ra"
@@ -72,9 +71,14 @@
 #define EST_USE_TLS_CLIENT_CERT             1
 #define EST_USE_DYNAMIC_SERVER_CA           0
 #define EST_SERVER_CA_PEM                   test_ca_pem
-#elif EST_TARGET_PROFILE == EST_TARGET_LAMASSU_PQC_MLDSA44
+#elif EST_TARGET_PROFILE == EST_TARGET_LAMASSU_PQC_MLDSA44 || EST_CLASSIC
+#if EST_CLASSIC
+#define EST_PROFILE_NAME                    "lamassu-ecdsa-p256"
+#define EST_APS_ID                          "p256-ec-est-dms"
+#else
 #define EST_PROFILE_NAME                    "lamassu-pqc-mldsa44"
 #define EST_APS_ID                          "mldsa44-est-dms"
+#endif
 #define EST_USE_TLS_CLIENT_CERT             0
 #define EST_USE_DYNAMIC_SERVER_CA           1
 #define EST_SERVER_CA_PEM                   g_dynamic_server_ca_pem
@@ -121,9 +125,9 @@ static unsigned char g_cert_pem_b64_buf[CERT_PEM_B64_BUF_SIZE];
 static uint8_t g_csr_cri[CSR_CRI_BUF_SIZE];
 static uint8_t g_csr_der[CSR_DER_BUF_SIZE];
 static uint8_t g_csr_b64[CSR_B64_BUF_SIZE];
-static uint8_t g_mldsa_pk[CRYPTO_PUBLICKEYBYTES];
-static uint8_t g_mldsa_sk[CRYPTO_SECRETKEYBYTES];
-static uint8_t g_mldsa_sig[CRYPTO_BYTES];
+static enrollment_public_key g_enroll_pk;
+static enrollment_private_key g_enroll_sk;
+static enrollment_signature g_enroll_sig;
 #if EST_USE_DYNAMIC_SERVER_CA
 static char g_dynamic_server_ca_pem[DYNAMIC_SERVER_CA_BUF_SIZE];
 #endif
@@ -661,19 +665,19 @@ int main(void)
    uint32_t measure_start_op;
 
    measure_start_op = est_measure_start();
-   ret = crypto_sign_keypair(g_mldsa_pk, g_mldsa_sk);
+   ret = enrollment_keypair(g_enroll_pk, g_enroll_sk);
    if (ret != 0) {
-       printf("ML-DSA keypair failed: %d\r\n", ret);
+       printf(SIGNER_NAME " keypair failed: %d\r\n", ret);
        while (1);
    }
-   est_measure_cycles("mldsa_keypair", est_measure_elapsed(measure_start_op));
-   est_measure_size("mldsa_public_key", sizeof(g_mldsa_pk));
-   est_measure_size("mldsa_secret_key", sizeof(g_mldsa_sk));
+   est_measure_cycles(SIGNER_ID "_keypair", est_measure_elapsed(measure_start_op));
+   est_measure_size(SIGNER_ID "_public_key", sizeof(g_enroll_pk));
+   est_measure_size(SIGNER_ID "_secret_key", sizeof(g_enroll_sk));
 
    measure_start_op = est_measure_start();
    ret = csr_build_certification_request_info(
        EST_DEVICE_COMMON_NAME,
-       g_mldsa_pk, sizeof(g_mldsa_pk),
+       g_enroll_pk, sizeof(g_enroll_pk),
        g_csr_cri, sizeof(g_csr_cri),
        &csr_cri_len);
 
@@ -685,38 +689,38 @@ int main(void)
    est_measure_size("csr_cri", csr_cri_len);
 
    measure_start_op = est_measure_start();
-   ret = crypto_sign_signature(
-       g_mldsa_sig, &signature_len,
+   ret = enrollment_sign(
+       g_enroll_sig, &signature_len,
        g_csr_cri, csr_cri_len,
-       g_mldsa_sk);
+       g_enroll_sk);
 
    if (ret != 0) {
-       printf("ML-DSA signing failed: %d\r\n", ret);
+       printf(SIGNER_NAME " signing failed: %d\r\n", ret);
        while (1);
    }
-   est_measure_cycles("mldsa_sign_csr", est_measure_elapsed(measure_start_op));
-   est_measure_size("mldsa_signature", signature_len);
+   est_measure_cycles(SIGNER_ID "_sign_csr", est_measure_elapsed(measure_start_op));
+   est_measure_size(SIGNER_ID "_signature", signature_len);
 
-   printf("ML-DSA signature ready (%u bytes)\r\n", (unsigned)signature_len);
+   printf(SIGNER_NAME " signature ready (%u bytes)\r\n", (unsigned)signature_len);
 
    measure_start_op = est_measure_start();
-   ret = crypto_sign_verify(
-       g_mldsa_sig, signature_len,
+   ret = enrollment_verify(
+       g_enroll_sig, signature_len,
        g_csr_cri, csr_cri_len,
-       g_mldsa_pk);
+       g_enroll_pk);
 
    if (ret != 0) {
-       printf("ML-DSA local verification failed: %d\r\n", ret);
+       printf(SIGNER_NAME " local verification failed: %d\r\n", ret);
        while (1);
    }
-   est_measure_cycles("mldsa_verify_csr", est_measure_elapsed(measure_start_op));
+   est_measure_cycles(SIGNER_ID "_verify_csr", est_measure_elapsed(measure_start_op));
 
-   printf("ML-DSA local verification OK\r\n");
+   printf(SIGNER_NAME " local verification OK\r\n");
 
    measure_start_op = est_measure_start();
    ret = csr_assemble(
        g_csr_cri, csr_cri_len,
-       g_mldsa_sig, signature_len,
+       g_enroll_sig, signature_len,
        g_csr_der, sizeof(g_csr_der),
        &csr_der_len);
 
@@ -788,6 +792,11 @@ int main(void)
    /* STEP 4: CMS PQC SELF-TESTS */
    /* ===================================================== */
 
+   size_t heap_bytes, stack_bytes, gap_bytes;
+   est_memory_snapshot(&heap_bytes, &stack_bytes, &gap_bytes);
+   est_measure_size("est_stack_high_water", stack_bytes);
+   est_measure_size("est_heap_high_water", heap_bytes);
+   est_measure_size("est_unmarked_gap", gap_bytes);
    printf("\r\n=== STEP 4: CMS PQC self-tests ===\r\n");
 
    uint32_t measure_start_step4 = est_measure_start();
@@ -798,6 +807,10 @@ int main(void)
        est_measure_cycles("cms_pqc_self_tests_total", est_measure_elapsed(measure_start_step4));
    }
 
+   est_memory_snapshot(&heap_bytes, &stack_bytes, &gap_bytes);
+   est_measure_size("full_stack_high_water", stack_bytes);
+   est_measure_size("full_heap_high_water", heap_bytes);
+   est_measure_size("full_unmarked_gap", gap_bytes);
    printf("\r\nEST test finished\r\n");
   while (1)
   {

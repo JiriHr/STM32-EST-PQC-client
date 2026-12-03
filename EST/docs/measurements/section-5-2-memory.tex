@@ -1,0 +1,36 @@
+% Include this fragment in Section 5.2. No additional packages required.
+\begin{table}[htbp]
+  \centering
+  \caption{Memory footprint of the measured Lamassu EST client on STM32WB55RG.
+    Runtime figures are high-water marks from five successful enrollments.}
+  \label{tab:lamassu-est-memory}
+  \begin{tabular}{lr}
+    \hline
+    Resource & Bytes \\
+    \hline
+    Flash image programmed & 269\,896 \\
+    Static RAM (\texttt{.data} and \texttt{.bss}) & 89\,668 \\
+    Peak heap extent (newlib) & 73\,620 \\
+    Peak observed stack through EST enrollment & 8\,332 \\
+    Peak observed stack including CMS self-tests & 8\,444 \\
+    Untouched heap--stack gap after self-tests & 24\,864 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+The board has 1\,MiB of Flash and 256\,KiB of SRAM, but the linker assigns
+only 512\,KiB of Flash and 196\,600 bytes of primary RAM to this application.
+The image occupied 51.5\% of the assigned Flash (25.7\% of device Flash).
+Static RAM comprised 108 bytes of initialized data and 89\,560 bytes of
+zero-initialized data. Including four bytes of alignment, the maximum heap
+extent and the deepest observed stack write accounted for 171\,736 bytes,
+or 87.4\% of the primary RAM region (65.5\% of device SRAM). The separate
+shared RAM region was not used by this image. RAM, rather than Flash, was
+therefore the tighter resource for this configuration.
+
+Stack use was estimated by painting unused primary RAM at reset and scanning
+for the deepest overwritten word above the highest heap address. The two
+stack rows are cumulative observations, not quantities to add. The residual
+gap was identical across all five trials; it is observed headroom, not a
+guarantee for other inputs, interrupt patterns, or error paths. Heap extent
+includes allocator overhead and is not the size of live allocations.

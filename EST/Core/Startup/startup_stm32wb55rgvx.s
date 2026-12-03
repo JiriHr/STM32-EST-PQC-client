@@ -95,6 +95,16 @@ LoopFillZerobss:
 Reset_Handler:
   ldr   r0, =_estack
   mov   sp, r0          /* set stack pointer */
+/* Paint unused primary RAM before the first call or push. The runtime
+   scanner skips the high-water mark of the upward-growing newlib heap. */
+  ldr   r1, =_end
+  ldr   r2, =0xa5371bc9
+1:
+  cmp   r1, r0
+  bhs   2f
+  str   r2, [r1], #4
+  b     1b
+2:
 /* Call the clock system initialization function.*/
   bl  SystemInit
 

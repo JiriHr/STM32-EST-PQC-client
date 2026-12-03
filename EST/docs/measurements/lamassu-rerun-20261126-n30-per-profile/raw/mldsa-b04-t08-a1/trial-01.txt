@@ -1,0 +1,348 @@
+[est] checking Lamassu at http://127.0.0.1:8080
+[est] if this run stalls or fails after a previous run, unplug and reconnect the board USB cable, then rerun
+[est] writing Lamassu measurements to /home/jhrach/Desktop/EST/EST/docs/measurements/lamassu-rerun-20261126-n30-per-profile/raw/mldsa-b04-t08-a1/trial-01.jsonl
+[est] starting UART proxy: /home/jhrach/.pyenv/versions/EST/bin/python3 /home/jhrach/Desktop/EST/EST/EST_Python/EST_networking.py --baudrate 115200 --measure-log /home/jhrach/Desktop/EST/EST/docs/measurements/lamassu-rerun-20261126-n30-per-profile/raw/mldsa-b04-t08-a1/trial-01.jsonl --port /dev/ttyACM0
+Proxy started on /dev/ttyACM0 @ 115200
+MEASURE meta cycle_counter DWT
+MEASURE meta hclk_hz 64000000
+Starting EST test...
+EST profile: lamassu-pqc-mldsa44
+EST APS/DMS ID: mldsa44-est-dms
+TLS client certificate: disabled
+Acquiring TLS server certificate via UART proxy...
+tls_port_fetch_server_cert(): host=localhost port=8443
+Sending CERT command over UART
+Fetched server certificate from localhost:8443 (599 bytes)
+Proxy cert reply OK, payload 599 bytes
+MEASURE cycles fetch_tls_server_cert 8267180
+MEASURE size tls_server_cert_pem 599
+TLS server certificate acquired (599 bytes)
+
+=== STEP 1: GET cacerts ===
+EST request start
+  host=localhost
+  port=8443
+  method=GET
+  path=/api/dmsmanager/.well-known/est/mldsa44-est-dms/cacerts
+  body_len=0
+Parsing CA certificate...
+MEASURE cycles x509_parse_ca_cacerts 218050
+Connecting via transport...
+tls_port_connect(): host=localhost port=8443
+Sending CONNECT command over UART
+Proxy reply raw: OK
+
+MEASURE cycles transport_connect_cacerts 2468018
+Configuring TLS...
+TLS server certificate verification: REQUIRED
+MEASURE cycles tls_config_cacerts 306072
+Starting TLS handshake with localhost:8443
+[est] Lamassu board services are running. Press Ctrl+C to stop.
+tls_port_recv: framed payload 686 bytes
+tls_port_recv: framed payload 51 bytes
+TLS handshake OK
+MEASURE cycles tls_handshake_cacerts 77228349
+MEASURE cycles tls_handshake_send_cacerts 1421506
+MEASURE cycles tls_handshake_recv_cacerts 18739586
+Certificate verification OK
+Sending HTTP request headers...
+MEASURE cycles http_send_headers_cacerts 1066712
+HTTP request sent
+tls_port_recv: framed payload 1024 bytes
+tls_port_recv: framed payload 1024 bytes
+tls_port_recv: framed payload 1024 bytes
+tls_port_recv: framed payload 1024 bytes
+tls_port_recv: framed payload 1024 bytes
+tls_port_recv: framed payload 772 bytes
+Peer closed the TLS connection cleanly
+MEASURE cycles http_read_response_cacerts 74009105
+MEASURE size cacerts_http_response 5745
+HTTP status code: 200
+HTTP headers:
+HTTP/1.1 200 OK
+Content-Length: 5552
+Content-Transfer-Encoding: base64
+Content-Type: application/pkcs7-mime; smime-type=certs-only
+Date: Thu, 26 Nov 2026 04:01:27 GMT
+Connection: close
+
+MEASURE size cacerts_http_body 5552
+HTTP body length: 5552 bytes
+MEASURE size tls_tx_cacerts 414
+MEASURE meta tls_tx_records_cacerts 6
+MEASURE meta tls_tx_frames_cacerts 6
+MEASURE meta tls_tx_partial_cacerts 0
+MEASURE size tls_rx_cacerts 6629
+MEASURE meta tls_rx_records_cacerts 12
+MEASURE meta tls_rx_frames_cacerts 8
+MEASURE meta tls_rx_partial_cacerts 0
+MEASURE cycles est_get_cacerts_total 164010437
+MEASURE size cacerts_body 5552
+est_client_get_cacerts OK, body length = 5552 bytes
+cacerts body (5552 bytes, showing 128):
+4D 49 49 50 31 41 59 4A 4B 6F 5A 49 68 76 63 4E 
+41 51 63 43 6F 49 49 50 78 54 43 43 44 38 45 43 
+41 51 45 78 41 44 41 4C 42 67 6B 71 68 6B 69 47 
+39 77 30 42 42 77 47 67 67 67 2B 6E 4D 49 49 50 
+6F 7A 43 43 42 68 6D 67 41 77 49 42 0D 0A 41 67 
+49 51 63 71 65 36 74 74 6B 37 45 37 37 71 47 48 
+61 6E 70 51 6D 43 35 54 41 4C 42 67 6C 67 68 6B 
+67 42 5A 51 4D 45 41 78 45 77 47 7A 45 5A 4D 42 
+
+=== STEP 2: GENERATE CSR ===
+MEASURE cycles mldsa_keypair 10034849
+MEASURE size mldsa_public_key 1312
+MEASURE size mldsa_secret_key 2560
+CSR CRI generated (1365 bytes)
+MEASURE cycles csr_cri_build 207950
+MEASURE size csr_cri 1365
+MEASURE cycles mldsa_sign_csr 43542445
+MEASURE size mldsa_signature 2420
+ML-DSA signature ready (2420 bytes)
+MEASURE cycles mldsa_verify_csr 15917106
+ML-DSA local verification OK
+CSR assembled (3807 bytes)
+MEASURE cycles csr_assemble 198349
+MEASURE size csr_der 3807
+CSR DER ready (3807 bytes)
+CSR DER (3807 bytes, showing 128):
+30 82 0E DB 30 82 05 51 02 01 00 30 14 31 12 30 
+10 06 03 55 04 03 0C 09 64 65 76 69 63 65 2D 30 
+31 30 82 05 32 30 0B 06 09 60 86 48 01 65 03 04 
+03 11 03 82 05 21 00 CD C8 4E E1 2F 39 E2 7D 41 
+1A 32 2C 2F C0 EA 10 A5 5D 4E A4 C5 CA 8C 20 56 
+FF B2 90 7A 64 B2 86 EB FD 3D 78 E6 A8 0C E3 BD 
+5C 0A 9D 67 63 9B C9 48 58 7D 0B 4A 60 97 25 40 
+AC C7 D8 8D D6 0E 5A 9D 29 23 9E 3A 73 CC F4 24 
+MEASURE cycles csr_base64_encode 324060
+MEASURE size csr_base64 5076
+MEASURE cycles csr_generation_total 76138945
+CSR base64 ready (5076 bytes)
+
+=== STEP 3: POST simpleenroll ===
+EST request start
+  host=localhost
+  port=8443
+  method=POST
+  path=/api/dmsmanager/.well-known/est/mldsa44-est-dms/simpleenroll
+  body_len=5076
+Parsing CA certificate...
+MEASURE cycles x509_parse_ca_simpleenroll 216221
+Connecting via transport...
+tls_port_connect(): host=localhost port=8443
+Sending CONNECT command over UART
+Proxy reply raw: OK
+
+MEASURE cycles transport_connect_simpleenroll 2508927
+Configuring TLS...
+TLS server certificate verification: REQUIRED
+MEASURE cycles tls_config_simpleenroll 305653
+Starting TLS handshake with localhost:8443
+tls_port_recv: framed payload 686 bytes
+tls_port_recv: framed payload 51 bytes
+TLS handshake OK
+MEASURE cycles tls_handshake_simpleenroll 77150646
+MEASURE cycles tls_handshake_send_simpleenroll 1421504
+MEASURE cycles tls_handshake_recv_simpleenroll 18772842
+Certificate verification OK
+Sending HTTP request headers...
+MEASURE cycles http_send_headers_simpleenroll 1621481
+Sending HTTP request body (5076 bytes)...
+MEASURE cycles http_send_body_simpleenroll 29341321
+HTTP request sent
+tls_port_recv: framed payload 1024 bytes
+tls_port_recv: framed payload 1024 bytes
+tls_port_recv: framed payload 1024 bytes
+tls_port_recv: framed payload 1024 bytes
+tls_port_recv: framed payload 1024 bytes
+tls_port_recv: framed payload 1024 bytes
+tls_port_recv: framed payload 130 bytes
+Peer closed the TLS connection cleanly
+MEASURE cycles http_read_response_simpleenroll 83086507
+MEASURE size simpleenroll_http_response 6127
+HTTP status code: 200
+HTTP headers:
+HTTP/1.1 200 OK
+Content-Length: 5934
+Content-Transfer-Encoding: base64
+Content-Type: application/pkcs7-mime; smime-type=certs-only
+Date: Thu, 26 Nov 2026 04:01:31 GMT
+Connection: close
+
+MEASURE size simpleenroll_http_body 5934
+HTTP body length: 5934 bytes
+MEASURE size tls_tx_simpleenroll 5616
+MEASURE meta tls_tx_records_simpleenroll 7
+MEASURE meta tls_tx_frames_simpleenroll 11
+MEASURE meta tls_tx_partial_simpleenroll 0
+MEASURE size tls_rx_simpleenroll 7011
+MEASURE meta tls_rx_records_simpleenroll 12
+MEASURE meta tls_rx_frames_simpleenroll 9
+MEASURE meta tls_rx_partial_simpleenroll 0
+MEASURE cycles est_simpleenroll_total 203988164
+MEASURE size simpleenroll_body 5934
+est_client_simpleenroll OK, PKCS#7 length = 5934 bytes
+simpleenroll body (5934 bytes, showing 128):
+4D 49 49 51 36 51 59 4A 4B 6F 5A 49 68 76 63 4E 
+41 51 63 43 6F 49 49 51 32 6A 43 43 45 4E 59 43 
+41 51 45 78 41 44 41 4C 42 67 6B 71 68 6B 69 47 
+39 77 30 42 42 77 47 67 67 68 43 38 4D 49 49 51 
+75 44 43 43 42 79 36 67 41 77 49 42 0D 0A 41 67 
+49 52 41 4C 75 69 74 62 2F 33 2F 58 52 34 39 34 
+56 6B 65 56 78 7A 36 6C 59 77 43 77 59 4A 59 49 
+5A 49 41 57 55 44 42 41 4D 52 4D 42 73 78 47 54 
+MEASURE cycles cms_response_base64_decode 1108833
+MEASURE size cms_der 4333
+Decoded EST PKCS#7/CMS length: 4333 bytes
+decoded CMS body (4333 bytes, showing 96):
+30 82 10 E9 06 09 2A 86 48 86 F7 0D 01 07 02 A0 
+82 10 DA 30 82 10 D6 02 01 01 31 00 30 0B 06 09 
+2A 86 48 86 F7 0D 01 07 01 A0 82 10 BC 30 82 10 
+B8 30 82 07 2E A0 03 02 01 02 02 11 00 BB A2 B5 
+BF F7 FD 74 78 F7 85 64 79 5C 73 EA 56 30 0B 06 
+09 60 86 48 01 65 03 04 03 11 30 1B 31 19 30 17 
+MEASURE cycles cms_find_certificate 37870
+MEASURE size issued_cert_der 4284
+Found DER certificate at offset 45, length 4284 bytes
+
+=== EXTRACTED CERTIFICATE INFO ===
+certificate type  : X.509 with ML-DSA-44 algorithm identifiers
+certificate length: 4284 bytes
+note              : mbedTLS does not parse ML-DSA X.509 OIDs in this build
+
+=== EXTRACTED CERTIFICATE PEM ===
+-----BEGIN CERTIFICATE-----
+MIIQuDCCBy6gAwIBAgIRALuitb/3/XR494VkeVxz6lYwCwYJYIZIAWUDBAMRMBsx
+GTAXBgNVBAMTEE1MLURTQS00NCBFU1QgQ0EwHhcNMjYxMTI2MDQwMTMxWhcNMjYx
+MTI2MDUwMTMxWjAUMRIwEAYDVQQDEwlkZXZpY2UtMDEwggUyMAsGCWCGSAFlAwQD
+EQOCBSEAzchO4S854n1BGjIsL8DqEKVdTqTFyowgVv+ykHpksobr/T145qgM471c
+Cp1nY5vJSFh9C0pglyVArMfYjdYOWp0pI546c8z0JLOAzYmq+SivVH9Fw7JeatJD
+oSQnMT76znDUqufHjHwzdVALQiegJMogECvc1ojdsAm5XZWn/KBMG+R2R/urX/Rj
+P186Do4uD0/agh4QIfbZ9QYQ5EjeFmtWCJOebTpOBSh+3DEwUVFWMCT6wULpXTKM
+LV4x08h5ZqQObl//gLJq3x6VbAQjTsQRu09vDraEGa8SxfpYKWTy6863ibmIK3Ry
+XJBlrA+gSs/WuyvTzDkvgjjC8N/pxBhkHg5SxKv6pZoBZLkivMbJL02BmRY2YbJY
+UZ8aggrZeluMN26LG5zV76yxu3dP/CVqt3Vo03zDNZAeRfusBLUsfMiHu3l72xyL
+eGUKE6qGow3SYv+DIdmArt+MdHEVqh/mVIY7q+HZ1VY9nvBpG2ZymInH9TVTSpSD
+JCfZu3hcAAMfNFf3TXUNH8td5wHsUYY8ccfYjqRGrOOufAP7ld5zWPZUa2dP1LcP
+ICuKeuIiuCXxqf6G5euD67nuHeOsEM+62UQA4NddE1BUZN5p7JmsNqxIftspRA3Q
+hbJAj52Uigzf6WHcTS3oPFgjHrpIm68bCFIUOgGbVeISR6Y7nuewOiaA3Jr1Ztba
+p+dgc3LV+ckuHhk1C5Bf77CjwVc6a0PdiKLh/K128lUsZORPv02Se1277Dp+mctk
+ekA0UMOEy7PqYaaJ+d/zKjZ7xSYpc98LTb2B8s0SQpeKvYlUXNmRIcdjgt1Htl4O
+wWGu8XiTZ0YBgUXFPIcs983KRw5Vf73kewzIM58nrJ5NTJBnT+IHKx8WYYPIxL/3
+ylBtYzXSP34thawtgo4gn1K37JzOuaUb1yA1R+2QInxDWfQmgoy+Yeb0m3IMkqgc
+AQ/jW0hJxCKPODPDDgi5XeztbGj2nZEZPyR9VWCab19lyg6/WXpGCN+8WsDc3E/a
+8V9xgdu8/upH/AbXP2xVILd7lejbyfbM2w/+njmHcSHnjxQYKYVaC3EmTw/FGS8G
+Fu6cjclkxUmTFN59YTYP8T226PcZwqayogvVXthd8aL3IuVJfpoKR9g/n3VZGG1E
+nTQM2d/e6CDyPzGJfcEzvj47VJdWFplZI2BlgTxDSVicX1Bk8C+tMvaoTLYzOFP0
+bkKyz/OTXZt/K4ZOVWHYBGH58Jna6DDmxWpaZ+ok/Y7Wwp2mcD9GAcpxGyFp47Sa
+W3fzPVwQ1u5PkXNXMhphjRKtyEYPHP8gld5PwA4mPkl218BfMaMIgoFwhqfRVEpG
+OKtv75eJYmmrC0ZOmS0YPoYfp8b3xBefnrjiP7PvQmDu1K0osobUgSVBC5JzONzv
+fnTt5qBJ/rFkBK8XTHLcEK9MgQFGW9xK/7DnfGUDvz+vMYQlrCjzhqGVOK+MUtof
+yb5GaKSApl+2RBcFjtvZ/SIbas8YnAXXF9gSI8g9JPElEx+3Qiy4Citngsf8Lqcu
+1MDkAhk0te84q7rqG7O9gItqsubZ0PY+ZFxEv+VoBDez2H3c/+wGqgTcdbJje+pG
+tC1+DE5xjJ4PngJ0Vi8j/m/0o464kSwozi6o46OL+PSJp5lWHhKX88EFa8K0OcV/
+blQeuvZ5a9/OSKHItQuukXQnsk3y+NAb/cCPFsDTQSfPi3vyv7fd5DLiRSAV5hwX
+ASsJH5568UypOkE9jDcVj61SvLwzKaOCAXwwggF4MCkGA1UdDgQiBCBFHDUbOzod
+FFD6rzsiSzQOUAeOLE3P0Nh08QGgkWV4yjAfBgNVHSMEGDAWgBRqUklItkDzXXB8
+x5tgZT2McfMyCzBzBggrBgEFBQcBAQRnMGUwNAYIKwYBBQUHMAGGKGh0dHA6Ly9k
+ZXYubGFtYXNzdS50ZXN0OjgwODAvYXBpL3ZhL29jc3AwLQYIKwYBBQUHMAGGIWh0
+dHA6Ly9sb2NhbGhvc3Q6ODA4MC9hcGkvdmEvb2NzcDCBtAYDVR0fBIGsMIGpMFag
+VKBShlBodHRwOi8vZGV2LmxhbWFzc3UudGVzdDo4MDgwL2FwaS92YS9jcmwvNmE1
+MjQ5NDhiNjQwZjM1ZDcwN2NjNzliNjA2NTNkOGM3MWYzMzIwYjBPoE2gS4ZJaHR0
+cDovL2xvY2FsaG9zdDo4MDgwL2FwaS92YS9jcmwvNmE1MjQ5NDhiNjQwZjM1ZDcw
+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
+AAAAAAAAAAANHzA/
+-----END CERTIFICATE-----
+MEASURE size est_stack_high_water 8332
+MEASURE size est_heap_high_water 73612
+MEASURE size est_unmarked_gap 24984
+
+=== STEP 4: CMS PQC self-tests ===
+MEASURE cycles cms_signed_mldsa_keypair 10490029
+MEASURE cycles cms_signed_mldsa_sign 35606406
+MEASURE size cms_signed_mldsa_signature 2420
+MEASURE cycles cms_signed_assemble 11911
+MEASURE size cms_signed_der 2553
+MEASURE cycles cms_signed_parse_signature 17307
+MEASURE cycles cms_signed_mldsa_verify 15127980
+MEASURE cycles cms_signed_total 63163931
+CMS SignedData ML-DSA-44 self-test OK (cms_der=2553 sig=2420)
+MEASURE cycles cms_enveloped_mlkem_keypair 2399461
+MEASURE size mlkem_public_key 800
+MEASURE size mlkem_secret_key 1632
+MEASURE cycles cms_enveloped_mlkem_encapsulate 2441961
+MEASURE size mlkem_ciphertext 768
+MEASURE size mlkem_shared_secret 32
+MEASURE cycles cms_enveloped_kdf_originator 544341
+MEASURE cycles cms_enveloped_aes_gcm_encrypt 21108
+MEASURE size cms_enveloped_encrypted_content 48
+MEASURE cycles cms_enveloped_aes_gcm_params 1418
+MEASURE cycles cms_enveloped_assemble 12655
+MEASURE size cms_enveloped_der 969
+MEASURE cycles cms_enveloped_parse_ciphertext 2046
+MEASURE cycles cms_enveloped_parse_encrypted_content 23261
+MEASURE cycles cms_enveloped_mlkem_decapsulate 2531007
+MEASURE cycles cms_enveloped_kdf_recipient 544532
+MEASURE cycles cms_enveloped_aes_gcm_decrypt 21228
+ML-KEM-512 keypair OK (pk=800 sk=1632)
+ML-KEM-512 encapsulation/decapsulation OK (ct=768 ss=32)
+CMS EnvelopedData ML-KEM-512 + AES-128-GCM self-test OK (cms_der=969 payload=32 encrypted=48)
+MEASURE cycles cms_enveloped_total 14521103
+MEASURE cycles cms_pqc_self_tests_total 78582557
+MEASURE size full_stack_high_water 8444
+MEASURE size full_heap_high_water 73612
+MEASURE size full_unmarked_gap 24872
+
+EST test finished
+[est] interrupted
+[est] stopping UART proxy

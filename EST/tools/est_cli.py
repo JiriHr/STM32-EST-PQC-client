@@ -37,6 +37,7 @@ FLASH_ADDRESS = "0x08000000"
 PROFILE_DEFINES = {
     "adhoc": "EST_TARGET_ADHOC_RA",
     "lamassu": "EST_TARGET_LAMASSU_PQC_MLDSA44",
+    "lamassu-ecdsa": "EST_TARGET_LAMASSU_ECDSA",
 }
 
 
@@ -192,6 +193,9 @@ def configure_generated_profile(config: str, profile: str) -> None:
         for profile_define in PROFILE_DEFINES.values():
             updated = updated.replace(f"-DEST_TARGET_PROFILE={profile_define}", f"-DEST_TARGET_PROFILE={define}")
         updated = updated.replace(" -fcyclomatic-complexity", "")
+        # P-256 field arithmetic dominates TLS at the default Debug setting.
+        if path.match("tf-psa-crypto/drivers/builtin/src/subdir.mk"):
+            updated = updated.replace(" -O0 ", " -O2 ")
         if updated != text:
             path.write_text(updated, encoding="utf-8")
             changed += 1
@@ -452,6 +456,11 @@ def command_adhoc_ra(args: argparse.Namespace) -> None:
 
 
 def command_lamassu_setup(args: argparse.Namespace) -> None:
+    if args.alg == "ecdsa":
+        if not args.no_wait:
+            wait_for_http(args.base_url, args.timeout)
+        run([sys.executable, str(REPO_ROOT / "tools" / "setup_ecdsa.py"), args.base_url])
+        return
     lamassu_dir = args.lamassu_dir.resolve()
     setup_script = lamassu_dir / "PQCscripts" / "setup_stm.sh"
     require_file(setup_script, "Lamassu PQC STM setup script")
@@ -486,7 +495,7 @@ def command_lamassu_run(args: argparse.Namespace) -> None:
             cubeide=False,
             cubeide_path=None,
             workspace=REPO_ROOT / ".stm32cubeide-workspace",
-            profile="lamassu",
+            profile=args.profile,
         )
         command_build(build_args)
 
@@ -499,7 +508,10 @@ def command_lamassu_run(args: argparse.Namespace) -> None:
         )
         command_flash(flash_args)
 
-    proxy_cmd = [sys.executable, str(DEFAULT_PROXY), "--baudrate", str(args.baudrate)]
+    measure_log = make_measure_log_path(args.profile + "-measure", args.measure_log)
+    log(f"writing Lamassu measurements to {measure_log}")
+    proxy_cmd = [sys.executable, str(DEFAULT_PROXY), "--baudrate", str(args.baudrate),
+                 "--measure-log", str(measure_log)]
     if args.serial_port:
         proxy_cmd.extend(["--port", args.serial_port])
     if args.proxy_verbose:
@@ -508,6 +520,8 @@ def command_lamassu_run(args: argparse.Namespace) -> None:
     proxy_proc: subprocess.Popen[str] | None = None
     stm_log_proc: subprocess.Popen[str] | None = None
 
+    append_measurement(measure_log, "est_cli", "lamassu_run_start",
+                       base_url=args.base_url, reset=args.reset)
     try:
         if args.reset:
             log("pre-resetting board to stop any previous firmware run before opening UART")
@@ -548,6 +562,7 @@ def command_lamassu_run(args: argparse.Namespace) -> None:
             stop_process("UART proxy", proxy_proc)
         if stm_log_proc is not None:
             stop_process("STM ITM log", stm_log_proc)
+        append_measurement(measure_log, "est_cli", "lamassu_run_stop")
 
 
 def command_demo(args: argparse.Namespace) -> None:
@@ -760,7 +775,7 @@ def parse_args() -> argparse.Namespace:
 
     lamassu_setup = sub.add_parser("lamassu-setup", help="configure a running Lamassu PQC instance for the STM demo")
     lamassu_setup.add_argument("--base-url", default=DEFAULT_LAMASSU_BASE_URL)
-    lamassu_setup.add_argument("--alg", choices=("44", "65", "87"), default="44")
+    lamassu_setup.add_argument("--alg", choices=("44", "65", "87", "ecdsa"), default="44")
     lamassu_setup.add_argument("--lamassu-dir", type=Path, default=DEFAULT_LAMASSU_DIR)
     lamassu_setup.add_argument("--timeout", type=float, default=90.0)
     lamassu_setup.add_argument("--no-wait", action="store_true", help="run setup without waiting for Lamassu first")
@@ -769,6 +784,7 @@ def parse_args() -> argparse.Namespace:
     lamassu_run = sub.add_parser("lamassu-run", help="run the STM proxy/reset side against an already running Lamassu")
     lamassu_run.add_argument("--serial-port", help="serial device, e.g. /dev/ttyACM0")
     lamassu_run.add_argument("--baudrate", type=int, default=115200)
+    lamassu_run.add_argument("--profile", choices=("lamassu", "lamassu-ecdsa"), default="lamassu")
     lamassu_run.add_argument("--base-url", default=DEFAULT_LAMASSU_BASE_URL)
     lamassu_run.add_argument("--timeout", type=float, default=90.0)
     lamassu_run.add_argument("--no-wait", action="store_true", help="do not check the Lamassu HTTP API before starting the proxy")
@@ -781,6 +797,8 @@ def parse_args() -> argparse.Namespace:
     lamassu_run.add_argument("--stm-clock", default="64m", help="core clock passed to st-trace, e.g. 64m")
     lamassu_run.add_argument("--stm-trace", default="100k", help="trace clock passed to st-trace, e.g. 100k, 500k, 2m")
     lamassu_run.add_argument("--proxy-verbose", action="store_true", help="print raw UART/TCP proxy byte flow")
+    lamassu_run.add_argument("--measure-log", type=Path,
+                             help="append measurements to PATH (default: logs/lamassu-measure-<timestamp>.jsonl)")
     lamassu_run.set_defaults(func=command_lamassu_run)
 
     adhoc_demo = sub.add_parser("adhoc-demo", help="run the local ad-hoc EST RA flow")

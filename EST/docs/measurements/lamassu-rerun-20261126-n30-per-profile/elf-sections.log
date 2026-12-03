@@ -1,0 +1,52 @@
+/tmp/est-comparison-41NXJe/ecdsa.elf  :
+section                size        addr
+.isr_vector             316   134217728
+.text                234848   134218048
+.rodata               45372   134452896
+.ARM                      8   134498268
+.init_array               4   134498276
+.fini_array               4   134498280
+.data                   108   536870920
+.bss                  83432   536871028
+._user_heap_stack      1540   536954460
+.ARM.attributes          48           0
+.comment                 38           0
+.debug_info          594152           0
+.debug_abbrev         93394           0
+.debug_aranges        21136           0
+.debug_rnglists       24195           0
+.debug_macro         237640           0
+.debug_line          436483           0
+.debug_str          1118386           0
+.debug_frame          81772           0
+.debug_line_str         703           0
+.debug_loclists      177706           0
+Total               3151285
+
+
+/tmp/est-comparison-41NXJe/mldsa.elf  :
+section                size        addr
+.isr_vector             316   134217728
+.text                225712   134218048
+.rodata               43796   134443760
+.ARM                      8   134487556
+.init_array               4   134487564
+.fini_array               4   134487568
+.data                   108   536870920
+.bss                  89560   536871028
+._user_heap_stack      1540   536960588
+.ARM.attributes          48           0
+.comment                 38           0
+.debug_info          589931           0
+.debug_abbrev         92744           0
+.debug_aranges        20960           0
+.debug_rnglists       24083           0
+.debug_macro         233815           0
+.debug_line          432493           0
+.debug_str          1113506           0
+.debug_frame          81172           0
+.debug_line_str         652           0
+.debug_loclists      177706           0
+Total               3128196
+
+

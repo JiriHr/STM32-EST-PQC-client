@@ -1,0 +1,478 @@
+{"base_url": "http://127.0.0.1:8080", "event": "lamassu_run_start", "monotonic_ns": 62596657502808, "reset": false, "source": "est_cli", "wall_time": "2026-11-26T04:01:03Z"}
+{"baudrate": 115200, "event": "proxy_start", "monotonic_ns": 62596718030613, "serial_port": "/dev/ttyACM0", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_log", "monotonic_ns": 62596884930728, "payload_bytes": 32, "source": "uart_proxy", "text": "MEASURE meta cycle_counter DWT\r\n", "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_meta", "monotonic_ns": 62596885122399, "name": "cycle_counter", "source": "uart_proxy", "value": "DWT", "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_log", "monotonic_ns": 62596887928411, "payload_bytes": 31, "source": "uart_proxy", "text": "MEASURE meta hclk_hz 64000000\r\n", "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_meta", "monotonic_ns": 62596888050376, "name": "hclk_hz", "source": "uart_proxy", "value": 64000000, "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_log", "monotonic_ns": 62596889924568, "payload_bytes": 22, "source": "uart_proxy", "text": "Starting EST test...\r\n", "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_log", "monotonic_ns": 62596893918407, "payload_bytes": 34, "source": "uart_proxy", "text": "EST profile: lamassu-pqc-mldsa44\r\n", "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_log", "monotonic_ns": 62596896925461, "payload_bytes": 33, "source": "uart_proxy", "text": "EST APS/DMS ID: mldsa44-est-dms\r\n", "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_log", "monotonic_ns": 62596899897735, "payload_bytes": 34, "source": "uart_proxy", "text": "TLS client certificate: disabled\r\n", "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_log", "monotonic_ns": 62596904965648, "payload_bytes": 52, "source": "uart_proxy", "text": "Acquiring TLS server certificate via UART proxy...\r\n", "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_log", "monotonic_ns": 62596909922128, "payload_bytes": 56, "source": "uart_proxy", "text": "tls_port_fetch_server_cert(): host=localhost port=8443\r\n", "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_log", "monotonic_ns": 62596938940147, "payload_bytes": 32, "source": "uart_proxy", "text": "Sending CERT command over UART\r\n", "wall_time": "2026-11-26T04:01:04Z"}
+{"cert_pem_bytes": 599, "duration_ns": 91511168, "event": "cert_fetch", "host": "localhost", "monotonic_ns": 62597032462652, "port": 8443, "source": "uart_proxy", "status": "ok", "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_log", "monotonic_ns": 62597043549322, "payload_bytes": 40, "source": "uart_proxy", "text": "Proxy cert reply OK, payload 599 bytes\r\n", "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_log", "monotonic_ns": 62597043761934, "payload_bytes": 46, "source": "uart_proxy", "text": "MEASURE cycles fetch_tls_server_cert 8338971\r\n", "wall_time": "2026-11-26T04:01:04Z"}
+{"cycles": 8338971, "event": "stm_cycles", "monotonic_ns": 62597043852672, "name": "fetch_tls_server_cert", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_log", "monotonic_ns": 62597045919330, "payload_bytes": 38, "source": "uart_proxy", "text": "MEASURE size tls_server_cert_pem 599\r\n", "wall_time": "2026-11-26T04:01:04Z"}
+{"bytes": 599, "event": "stm_size", "monotonic_ns": 62597046016088, "name": "tls_server_cert_pem", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_log", "monotonic_ns": 62597049939078, "payload_bytes": 45, "source": "uart_proxy", "text": "TLS server certificate acquired (599 bytes)\r\n", "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_log", "monotonic_ns": 62597050107423, "payload_bytes": 2, "source": "uart_proxy", "text": "\r\n", "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_log", "monotonic_ns": 62597052942851, "payload_bytes": 29, "source": "uart_proxy", "text": "=== STEP 1: GET cacerts ===\r\n", "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_log", "monotonic_ns": 62597054962332, "payload_bytes": 19, "source": "uart_proxy", "text": "EST request start\r\n", "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_log", "monotonic_ns": 62597056977420, "payload_bytes": 18, "source": "uart_proxy", "text": "  host=localhost\r\n", "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_log", "monotonic_ns": 62597058971568, "payload_bytes": 13, "source": "uart_proxy", "text": "  port=8443\r\n", "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_log", "monotonic_ns": 62597059949861, "payload_bytes": 14, "source": "uart_proxy", "text": "  method=GET\r\n", "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_log", "monotonic_ns": 62597065967826, "payload_bytes": 64, "source": "uart_proxy", "text": "  path=/api/dmsmanager/.well-known/est/mldsa44-est-dms/cacerts\r\n", "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_log", "monotonic_ns": 62597068007881, "payload_bytes": 14, "source": "uart_proxy", "text": "  body_len=0\r\n", "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_log", "monotonic_ns": 62597071934793, "payload_bytes": 27, "source": "uart_proxy", "text": "Parsing CA certificate...\r\n", "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_log", "monotonic_ns": 62597079972509, "payload_bytes": 45, "source": "uart_proxy", "text": "MEASURE cycles x509_parse_ca_cacerts 218084\r\n", "wall_time": "2026-11-26T04:01:04Z"}
+{"cycles": 218084, "event": "stm_cycles", "monotonic_ns": 62597080105343, "name": "x509_parse_ca_cacerts", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_log", "monotonic_ns": 62597082949939, "payload_bytes": 29, "source": "uart_proxy", "text": "Connecting via transport...\r\n", "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_log", "monotonic_ns": 62597086961841, "payload_bytes": 46, "source": "uart_proxy", "text": "tls_port_connect(): host=localhost port=8443\r\n", "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_log", "monotonic_ns": 62597115994919, "payload_bytes": 35, "source": "uart_proxy", "text": "Sending CONNECT command over UART\r\n", "wall_time": "2026-11-26T04:01:04Z"}
+{"connection_id": 1, "duration_ns": 274415, "event": "connect", "host": "localhost", "monotonic_ns": 62597118337090, "port": 8443, "source": "uart_proxy", "status": "ok", "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_log", "monotonic_ns": 62597128631945, "payload_bytes": 20, "source": "uart_proxy", "text": "Proxy reply raw: OK\n", "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_log", "monotonic_ns": 62597128838299, "payload_bytes": 2, "source": "uart_proxy", "text": "\r\n", "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_log", "monotonic_ns": 62597128963210, "payload_bytes": 50, "source": "uart_proxy", "text": "MEASURE cycles transport_connect_cacerts 2464178\r\n", "wall_time": "2026-11-26T04:01:04Z"}
+{"cycles": 2464178, "event": "stm_cycles", "monotonic_ns": 62597129058678, "name": "transport_connect_cacerts", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_log", "monotonic_ns": 62597129171455, "payload_bytes": 20, "source": "uart_proxy", "text": "Configuring TLS...\r\n", "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_log", "monotonic_ns": 62597132971001, "payload_bytes": 47, "source": "uart_proxy", "text": "TLS server certificate verification: REQUIRED\r\n", "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_log", "monotonic_ns": 62597136963422, "payload_bytes": 42, "source": "uart_proxy", "text": "MEASURE cycles tls_config_cacerts 306069\r\n", "wall_time": "2026-11-26T04:01:04Z"}
+{"cycles": 306069, "event": "stm_cycles", "monotonic_ns": 62597137150195, "name": "tls_config_cacerts", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_log", "monotonic_ns": 62597142084224, "payload_bytes": 44, "source": "uart_proxy", "text": "Starting TLS handshake with localhost:8443\r\n", "wall_time": "2026-11-26T04:01:04Z"}
+{"connection_id": 1, "connection_uart_to_net_bytes": 102, "event": "uart_to_net_frame", "monotonic_ns": 62597151049557, "payload_bytes": 102, "source": "uart_proxy", "total_uart_to_net_bytes": 102, "wall_time": "2026-11-26T04:01:04Z"}
+{"connection_id": 1, "connection_net_to_uart_bytes": 684, "event": "net_to_uart_frame", "monotonic_ns": 62597261461852, "payload_bytes": 684, "source": "uart_proxy", "total_net_to_uart_bytes": 684, "wall_time": "2026-11-26T04:01:04Z"}
+{"event": "stm_log", "monotonic_ns": 62597330278397, "payload_bytes": 41, "source": "uart_proxy", "text": "tls_port_recv: framed payload 684 bytes\r\n", "wall_time": "2026-11-26T04:01:04Z"}
+{"connection_id": 1, "connection_uart_to_net_bytes": 114, "event": "uart_to_net_frame", "monotonic_ns": 62597799037911, "payload_bytes": 12, "source": "uart_proxy", "total_uart_to_net_bytes": 114, "wall_time": "2026-11-26T04:01:05Z"}
+{"connection_id": 1, "connection_uart_to_net_bytes": 189, "event": "uart_to_net_frame", "monotonic_ns": 62598224994218, "payload_bytes": 75, "source": "uart_proxy", "total_uart_to_net_bytes": 189, "wall_time": "2026-11-26T04:01:05Z"}
+{"connection_id": 1, "connection_uart_to_net_bytes": 195, "event": "uart_to_net_frame", "monotonic_ns": 62598237987010, "payload_bytes": 6, "source": "uart_proxy", "total_uart_to_net_bytes": 195, "wall_time": "2026-11-26T04:01:05Z"}
+{"connection_id": 1, "connection_uart_to_net_bytes": 240, "event": "uart_to_net_frame", "monotonic_ns": 62598248276690, "payload_bytes": 45, "source": "uart_proxy", "total_uart_to_net_bytes": 240, "wall_time": "2026-11-26T04:01:05Z"}
+{"connection_id": 1, "connection_net_to_uart_bytes": 735, "event": "net_to_uart_frame", "monotonic_ns": 62598358658210, "payload_bytes": 51, "source": "uart_proxy", "total_net_to_uart_bytes": 735, "wall_time": "2026-11-26T04:01:05Z"}
+{"event": "stm_log", "monotonic_ns": 62598373362559, "payload_bytes": 40, "source": "uart_proxy", "text": "tls_port_recv: framed payload 51 bytes\r\n", "wall_time": "2026-11-26T04:01:05Z"}
+{"event": "stm_log", "monotonic_ns": 62598373609969, "payload_bytes": 18, "source": "uart_proxy", "text": "TLS handshake OK\r\n", "wall_time": "2026-11-26T04:01:05Z"}
+{"event": "stm_log", "monotonic_ns": 62598375918594, "payload_bytes": 47, "source": "uart_proxy", "text": "MEASURE cycles tls_handshake_cacerts 77257994\r\n", "wall_time": "2026-11-26T04:01:05Z"}
+{"cycles": 77257994, "event": "stm_cycles", "monotonic_ns": 62598376023794, "name": "tls_handshake_cacerts", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:05Z"}
+{"event": "stm_log", "monotonic_ns": 62598380932320, "payload_bytes": 51, "source": "uart_proxy", "text": "MEASURE cycles tls_handshake_send_cacerts 1421449\r\n", "wall_time": "2026-11-26T04:01:05Z"}
+{"cycles": 1421449, "event": "stm_cycles", "monotonic_ns": 62598381047699, "name": "tls_handshake_send_cacerts", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:05Z"}
+{"event": "stm_log", "monotonic_ns": 62598385938228, "payload_bytes": 52, "source": "uart_proxy", "text": "MEASURE cycles tls_handshake_recv_cacerts 18740878\r\n", "wall_time": "2026-11-26T04:01:05Z"}
+{"cycles": 18740878, "event": "stm_cycles", "monotonic_ns": 62598386088711, "name": "tls_handshake_recv_cacerts", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:05Z"}
+{"event": "stm_log", "monotonic_ns": 62598388960270, "payload_bytes": 29, "source": "uart_proxy", "text": "Certificate verification OK\r\n", "wall_time": "2026-11-26T04:01:05Z"}
+{"event": "stm_log", "monotonic_ns": 62598391927158, "payload_bytes": 33, "source": "uart_proxy", "text": "Sending HTTP request headers...\r\n", "wall_time": "2026-11-26T04:01:05Z"}
+{"connection_id": 1, "connection_uart_to_net_bytes": 414, "event": "uart_to_net_frame", "monotonic_ns": 62598408976053, "payload_bytes": 174, "source": "uart_proxy", "total_uart_to_net_bytes": 414, "wall_time": "2026-11-26T04:01:05Z"}
+{"event": "stm_log", "monotonic_ns": 62598419286896, "payload_bytes": 50, "source": "uart_proxy", "text": "MEASURE cycles http_send_headers_cacerts 1066663\r\n", "wall_time": "2026-11-26T04:01:05Z"}
+{"cycles": 1066663, "event": "stm_cycles", "monotonic_ns": 62598419435094, "name": "http_send_headers_cacerts", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:05Z"}
+{"event": "stm_log", "monotonic_ns": 62598419564041, "payload_bytes": 19, "source": "uart_proxy", "text": "HTTP request sent\r\n", "wall_time": "2026-11-26T04:01:05Z"}
+{"connection_id": 1, "connection_net_to_uart_bytes": 1759, "event": "net_to_uart_frame", "monotonic_ns": 62598519817805, "payload_bytes": 1024, "source": "uart_proxy", "total_net_to_uart_bytes": 1759, "wall_time": "2026-11-26T04:01:05Z"}
+{"event": "stm_log", "monotonic_ns": 62598617676210, "payload_bytes": 42, "source": "uart_proxy", "text": "tls_port_recv: framed payload 1024 bytes\r\n", "wall_time": "2026-11-26T04:01:05Z"}
+{"connection_id": 1, "connection_net_to_uart_bytes": 2783, "event": "net_to_uart_frame", "monotonic_ns": 62598717998486, "payload_bytes": 1024, "source": "uart_proxy", "total_net_to_uart_bytes": 2783, "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62598819020122, "payload_bytes": 42, "source": "uart_proxy", "text": "tls_port_recv: framed payload 1024 bytes\r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"connection_id": 1, "connection_net_to_uart_bytes": 3807, "event": "net_to_uart_frame", "monotonic_ns": 62598919395555, "payload_bytes": 1024, "source": "uart_proxy", "total_net_to_uart_bytes": 3807, "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599017277516, "payload_bytes": 42, "source": "uart_proxy", "text": "tls_port_recv: framed payload 1024 bytes\r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"connection_id": 1, "connection_net_to_uart_bytes": 4831, "event": "net_to_uart_frame", "monotonic_ns": 62599117599771, "payload_bytes": 1024, "source": "uart_proxy", "total_net_to_uart_bytes": 4831, "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599215544134, "payload_bytes": 42, "source": "uart_proxy", "text": "tls_port_recv: framed payload 1024 bytes\r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"connection_id": 1, "connection_net_to_uart_bytes": 5855, "event": "net_to_uart_frame", "monotonic_ns": 62599315862415, "payload_bytes": 1024, "source": "uart_proxy", "total_net_to_uart_bytes": 5855, "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599413764118, "payload_bytes": 42, "source": "uart_proxy", "text": "tls_port_recv: framed payload 1024 bytes\r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"connection_id": 1, "connection_net_to_uart_bytes": 6627, "event": "net_to_uart_frame", "monotonic_ns": 62599514069695, "payload_bytes": 772, "source": "uart_proxy", "total_net_to_uart_bytes": 6627, "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599591129780, "payload_bytes": 41, "source": "uart_proxy", "text": "tls_port_recv: framed payload 772 bytes\r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599594952143, "payload_bytes": 40, "source": "uart_proxy", "text": "Peer closed the TLS connection cleanly\r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599599950869, "payload_bytes": 52, "source": "uart_proxy", "text": "MEASURE cycles http_read_response_cacerts 74148321\r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"cycles": 74148321, "event": "stm_cycles", "monotonic_ns": 62599600114433, "name": "http_read_response_cacerts", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599603957185, "payload_bytes": 41, "source": "uart_proxy", "text": "MEASURE size cacerts_http_response 5745\r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"bytes": 5745, "event": "stm_size", "monotonic_ns": 62599604086933, "name": "cacerts_http_response", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599605954841, "payload_bytes": 23, "source": "uart_proxy", "text": "HTTP status code: 200\r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599607983955, "payload_bytes": 15, "source": "uart_proxy", "text": "HTTP headers:\r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599609947355, "payload_bytes": 17, "source": "uart_proxy", "text": "HTTP/1.1 200 OK\r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599611923983, "payload_bytes": 22, "source": "uart_proxy", "text": "Content-Length: 5552\r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599614927808, "payload_bytes": 35, "source": "uart_proxy", "text": "Content-Transfer-Encoding: base64\r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599620936213, "payload_bytes": 61, "source": "uart_proxy", "text": "Content-Type: application/pkcs7-mime; smime-type=certs-only\r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599624934909, "payload_bytes": 37, "source": "uart_proxy", "text": "Date: Thu, 26 Nov 2026 04:01:05 GMT\r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599626921985, "payload_bytes": 19, "source": "uart_proxy", "text": "Connection: close\r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599627062985, "payload_bytes": 2, "source": "uart_proxy", "text": "\r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599630937410, "payload_bytes": 37, "source": "uart_proxy", "text": "MEASURE size cacerts_http_body 5552\r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"bytes": 5552, "event": "stm_size", "monotonic_ns": 62599631075608, "name": "cacerts_http_body", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599633922103, "payload_bytes": 30, "source": "uart_proxy", "text": "HTTP body length: 5552 bytes\r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599636923400, "payload_bytes": 33, "source": "uart_proxy", "text": "MEASURE size tls_tx_cacerts 414\r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"bytes": 414, "event": "stm_size", "monotonic_ns": 62599637020061, "name": "tls_tx_cacerts", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599640962135, "payload_bytes": 39, "source": "uart_proxy", "text": "MEASURE meta tls_tx_records_cacerts 6\r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_meta", "monotonic_ns": 62599641186217, "name": "tls_tx_records_cacerts", "source": "uart_proxy", "value": 6, "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599644931413, "payload_bytes": 38, "source": "uart_proxy", "text": "MEASURE meta tls_tx_frames_cacerts 6\r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_meta", "monotonic_ns": 62599645063080, "name": "tls_tx_frames_cacerts", "source": "uart_proxy", "value": 6, "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599647924229, "payload_bytes": 39, "source": "uart_proxy", "text": "MEASURE meta tls_tx_partial_cacerts 0\r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_meta", "monotonic_ns": 62599648019790, "name": "tls_tx_partial_cacerts", "source": "uart_proxy", "value": 0, "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599651905958, "payload_bytes": 34, "source": "uart_proxy", "text": "MEASURE size tls_rx_cacerts 6627\r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"bytes": 6627, "event": "stm_size", "monotonic_ns": 62599652008879, "name": "tls_rx_cacerts", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599655951816, "payload_bytes": 40, "source": "uart_proxy", "text": "MEASURE meta tls_rx_records_cacerts 12\r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_meta", "monotonic_ns": 62599656117396, "name": "tls_rx_records_cacerts", "source": "uart_proxy", "value": 12, "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599658965929, "payload_bytes": 38, "source": "uart_proxy", "text": "MEASURE meta tls_rx_frames_cacerts 8\r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_meta", "monotonic_ns": 62599659085607, "name": "tls_rx_frames_cacerts", "source": "uart_proxy", "value": 8, "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599662945283, "payload_bytes": 39, "source": "uart_proxy", "text": "MEASURE meta tls_rx_partial_cacerts 0\r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_meta", "monotonic_ns": 62599663096050, "name": "tls_rx_partial_cacerts", "source": "uart_proxy", "value": 0, "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599667955559, "payload_bytes": 48, "source": "uart_proxy", "text": "MEASURE cycles est_get_cacerts_total 164175214\r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"cycles": 164175214, "event": "stm_cycles", "monotonic_ns": 62599668079421, "name": "est_get_cacerts_total", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599670972314, "payload_bytes": 32, "source": "uart_proxy", "text": "MEASURE size cacerts_body 5552\r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"bytes": 5552, "event": "stm_size", "monotonic_ns": 62599671093427, "name": "cacerts_body", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599675936656, "payload_bytes": 53, "source": "uart_proxy", "text": "est_client_get_cacerts OK, body length = 5552 bytes\r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599679992901, "payload_bytes": 41, "source": "uart_proxy", "text": "cacerts body (5552 bytes, showing 128):\r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599684948736, "payload_bytes": 50, "source": "uart_proxy", "text": "4D 49 49 50 31 41 59 4A 4B 6F 5A 49 68 76 63 4E \r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599689976406, "payload_bytes": 50, "source": "uart_proxy", "text": "41 51 63 43 6F 49 49 50 78 54 43 43 44 38 45 43 \r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599694939924, "payload_bytes": 50, "source": "uart_proxy", "text": "41 51 45 78 41 44 41 4C 42 67 6B 71 68 6B 69 47 \r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599699901872, "payload_bytes": 50, "source": "uart_proxy", "text": "39 77 30 42 42 77 47 67 67 67 2B 6E 4D 49 49 50 \r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599704920613, "payload_bytes": 50, "source": "uart_proxy", "text": "6F 7A 43 43 42 68 6D 67 41 77 49 42 0D 0A 41 67 \r\n", "wall_time": "2026-11-26T04:01:06Z"}
+{"event": "stm_log", "monotonic_ns": 62599709924885, "payload_bytes": 50, "source": "uart_proxy", "text": "49 51 63 71 65 36 74 74 6B 37 45 37 37 71 47 48 \r\n", "wall_time": "2026-11-26T04:01:07Z"}
+{"event": "stm_log", "monotonic_ns": 62599714921095, "payload_bytes": 50, "source": "uart_proxy", "text": "61 6E 70 51 6D 43 35 54 41 4C 42 67 6C 67 68 6B \r\n", "wall_time": "2026-11-26T04:01:07Z"}
+{"event": "stm_log", "monotonic_ns": 62599719930923, "payload_bytes": 50, "source": "uart_proxy", "text": "67 42 5A 51 4D 45 41 78 45 77 47 7A 45 5A 4D 42 \r\n", "wall_time": "2026-11-26T04:01:07Z"}
+{"event": "stm_log", "monotonic_ns": 62599720068024, "payload_bytes": 2, "source": "uart_proxy", "text": "\r\n", "wall_time": "2026-11-26T04:01:07Z"}
+{"event": "stm_log", "monotonic_ns": 62599722968447, "payload_bytes": 30, "source": "uart_proxy", "text": "=== STEP 2: GENERATE CSR ===\r\n", "wall_time": "2026-11-26T04:01:07Z"}
+{"connection_id": 1, "event": "net_to_uart_eof", "monotonic_ns": 62599823484576, "source": "uart_proxy", "wall_time": "2026-11-26T04:01:07Z"}
+{"connection_id": 1, "duration_ns": 2705372513, "event": "disconnect", "monotonic_ns": 62599823638070, "net_to_uart_bytes": 6627, "notify_uart": true, "source": "uart_proxy", "uart_to_net_bytes": 414, "wall_time": "2026-11-26T04:01:07Z"}
+{"event": "stm_log", "monotonic_ns": 62599887943313, "payload_bytes": 39, "source": "uart_proxy", "text": "MEASURE cycles mldsa_keypair 10110714\r\n", "wall_time": "2026-11-26T04:01:07Z"}
+{"cycles": 10110714, "event": "stm_cycles", "monotonic_ns": 62599888147358, "name": "mldsa_keypair", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:07Z"}
+{"event": "stm_log", "monotonic_ns": 62599890928660, "payload_bytes": 36, "source": "uart_proxy", "text": "MEASURE size mldsa_public_key 1312\r\n", "wall_time": "2026-11-26T04:01:07Z"}
+{"bytes": 1312, "event": "stm_size", "monotonic_ns": 62599891055689, "name": "mldsa_public_key", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:07Z"}
+{"event": "stm_log", "monotonic_ns": 62599894919507, "payload_bytes": 36, "source": "uart_proxy", "text": "MEASURE size mldsa_secret_key 2560\r\n", "wall_time": "2026-11-26T04:01:07Z"}
+{"bytes": 2560, "event": "stm_size", "monotonic_ns": 62599895021496, "name": "mldsa_secret_key", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:07Z"}
+{"event": "stm_log", "monotonic_ns": 62599897924680, "payload_bytes": 32, "source": "uart_proxy", "text": "CSR CRI generated (1365 bytes)\r\n", "wall_time": "2026-11-26T04:01:07Z"}
+{"event": "stm_log", "monotonic_ns": 62599901951476, "payload_bytes": 37, "source": "uart_proxy", "text": "MEASURE cycles csr_cri_build 208006\r\n", "wall_time": "2026-11-26T04:01:07Z"}
+{"cycles": 208006, "event": "stm_cycles", "monotonic_ns": 62599902044612, "name": "csr_cri_build", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:07Z"}
+{"event": "stm_log", "monotonic_ns": 62599903950607, "payload_bytes": 27, "source": "uart_proxy", "text": "MEASURE size csr_cri 1365\r\n", "wall_time": "2026-11-26T04:01:07Z"}
+{"bytes": 1365, "event": "stm_size", "monotonic_ns": 62599904044300, "name": "csr_cri", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:07Z"}
+{"event": "stm_log", "monotonic_ns": 62601657042311, "payload_bytes": 41, "source": "uart_proxy", "text": "MEASURE cycles mldsa_sign_csr 110026084\r\n", "wall_time": "2026-11-26T04:01:08Z"}
+{"cycles": 110026084, "event": "stm_cycles", "monotonic_ns": 62601657202092, "name": "mldsa_sign_csr", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:08Z"}
+{"event": "stm_log", "monotonic_ns": 62601661057485, "payload_bytes": 35, "source": "uart_proxy", "text": "MEASURE size mldsa_signature 2420\r\n", "wall_time": "2026-11-26T04:01:08Z"}
+{"bytes": 2420, "event": "stm_size", "monotonic_ns": 62601661221771, "name": "mldsa_signature", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:08Z"}
+{"event": "stm_log", "monotonic_ns": 62601663995053, "payload_bytes": 37, "source": "uart_proxy", "text": "ML-DSA signature ready (2420 bytes)\r\n", "wall_time": "2026-11-26T04:01:08Z"}
+{"event": "stm_log", "monotonic_ns": 62601920976391, "payload_bytes": 42, "source": "uart_proxy", "text": "MEASURE cycles mldsa_verify_csr 15905964\r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"cycles": 15905964, "event": "stm_cycles", "monotonic_ns": 62601921198359, "name": "mldsa_verify_csr", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62601923942301, "payload_bytes": 30, "source": "uart_proxy", "text": "ML-DSA local verification OK\r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62601926970729, "payload_bytes": 28, "source": "uart_proxy", "text": "CSR assembled (3807 bytes)\r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62601930964259, "payload_bytes": 36, "source": "uart_proxy", "text": "MEASURE cycles csr_assemble 198414\r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"cycles": 198414, "event": "stm_cycles", "monotonic_ns": 62601931093253, "name": "csr_assemble", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62601933958831, "payload_bytes": 27, "source": "uart_proxy", "text": "MEASURE size csr_der 3807\r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"bytes": 3807, "event": "stm_size", "monotonic_ns": 62601934069625, "name": "csr_der", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62601935938961, "payload_bytes": 28, "source": "uart_proxy", "text": "CSR DER ready (3807 bytes)\r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62601939943409, "payload_bytes": 36, "source": "uart_proxy", "text": "CSR DER (3807 bytes, showing 128):\r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62601944967717, "payload_bytes": 50, "source": "uart_proxy", "text": "30 82 0E DB 30 82 05 51 02 01 00 30 14 31 12 30 \r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62601949935342, "payload_bytes": 50, "source": "uart_proxy", "text": "10 06 03 55 04 03 0C 09 64 65 76 69 63 65 2D 30 \r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62601954962094, "payload_bytes": 50, "source": "uart_proxy", "text": "31 30 82 05 32 30 0B 06 09 60 86 48 01 65 03 04 \r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62601959937038, "payload_bytes": 50, "source": "uart_proxy", "text": "03 11 03 82 05 21 00 D8 34 3B 17 14 5E 8D DF 41 \r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62601964963263, "payload_bytes": 50, "source": "uart_proxy", "text": "49 4E D4 BE 82 DC 41 AA 7E 76 39 26 F0 53 CF 4F \r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62601969965186, "payload_bytes": 50, "source": "uart_proxy", "text": "E2 88 E8 85 2C ED 99 D8 AE 44 CD C1 B9 9D 81 77 \r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62601974959166, "payload_bytes": 50, "source": "uart_proxy", "text": "BA 33 95 B1 06 E0 2C 24 81 27 BD EB 55 D6 D4 E6 \r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62601979971160, "payload_bytes": 50, "source": "uart_proxy", "text": "F8 1C 27 5F 94 84 86 EC B7 DC EB 49 55 8D 82 98 \r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62601988974072, "payload_bytes": 41, "source": "uart_proxy", "text": "MEASURE cycles csr_base64_encode 324066\r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"cycles": 324066, "event": "stm_cycles", "monotonic_ns": 62601989102487, "name": "csr_base64_encode", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62601991946403, "payload_bytes": 30, "source": "uart_proxy", "text": "MEASURE size csr_base64 5076\r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"bytes": 5076, "event": "stm_size", "monotonic_ns": 62601992078088, "name": "csr_base64", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62601995974489, "payload_bytes": 47, "source": "uart_proxy", "text": "MEASURE cycles csr_generation_total 142692899\r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"cycles": 142692899, "event": "stm_cycles", "monotonic_ns": 62601996127265, "name": "csr_generation_total", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62601998976148, "payload_bytes": 31, "source": "uart_proxy", "text": "CSR base64 ready (5076 bytes)\r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62601999972679, "payload_bytes": 2, "source": "uart_proxy", "text": "\r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62602002973698, "payload_bytes": 35, "source": "uart_proxy", "text": "=== STEP 3: POST simpleenroll ===\r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62602004968078, "payload_bytes": 19, "source": "uart_proxy", "text": "EST request start\r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62602006974130, "payload_bytes": 18, "source": "uart_proxy", "text": "  host=localhost\r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62602007965355, "payload_bytes": 13, "source": "uart_proxy", "text": "  port=8443\r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62602009939469, "payload_bytes": 15, "source": "uart_proxy", "text": "  method=POST\r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62602015973227, "payload_bytes": 69, "source": "uart_proxy", "text": "  path=/api/dmsmanager/.well-known/est/mldsa44-est-dms/simpleenroll\r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62602017965786, "payload_bytes": 17, "source": "uart_proxy", "text": "  body_len=5076\r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62602020929834, "payload_bytes": 27, "source": "uart_proxy", "text": "Parsing CA certificate...\r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62602028943550, "payload_bytes": 50, "source": "uart_proxy", "text": "MEASURE cycles x509_parse_ca_simpleenroll 214760\r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"cycles": 214760, "event": "stm_cycles", "monotonic_ns": 62602029071939, "name": "x509_parse_ca_simpleenroll", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62602031943927, "payload_bytes": 29, "source": "uart_proxy", "text": "Connecting via transport...\r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62602035911450, "payload_bytes": 46, "source": "uart_proxy", "text": "tls_port_connect(): host=localhost port=8443\r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62602064979556, "payload_bytes": 35, "source": "uart_proxy", "text": "Sending CONNECT command over UART\r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"connection_id": 2, "duration_ns": 261711, "event": "connect", "host": "localhost", "monotonic_ns": 62602067386218, "port": 8443, "source": "uart_proxy", "status": "ok", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62602077622335, "payload_bytes": 20, "source": "uart_proxy", "text": "Proxy reply raw: OK\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62602077769609, "payload_bytes": 2, "source": "uart_proxy", "text": "\r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62602077886292, "payload_bytes": 55, "source": "uart_proxy", "text": "MEASURE cycles transport_connect_simpleenroll 2439418\r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"cycles": 2439418, "event": "stm_cycles", "monotonic_ns": 62602077963850, "name": "transport_connect_simpleenroll", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62602078077261, "payload_bytes": 20, "source": "uart_proxy", "text": "Configuring TLS...\r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62602082923247, "payload_bytes": 47, "source": "uart_proxy", "text": "TLS server certificate verification: REQUIRED\r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62602086927014, "payload_bytes": 47, "source": "uart_proxy", "text": "MEASURE cycles tls_config_simpleenroll 305648\r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"cycles": 305648, "event": "stm_cycles", "monotonic_ns": 62602087052734, "name": "tls_config_simpleenroll", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62602091920671, "payload_bytes": 44, "source": "uart_proxy", "text": "Starting TLS handshake with localhost:8443\r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"connection_id": 2, "connection_uart_to_net_bytes": 102, "event": "uart_to_net_frame", "monotonic_ns": 62602101017698, "payload_bytes": 102, "source": "uart_proxy", "total_uart_to_net_bytes": 516, "wall_time": "2026-11-26T04:01:09Z"}
+{"connection_id": 2, "connection_net_to_uart_bytes": 685, "event": "net_to_uart_frame", "monotonic_ns": 62602211420421, "payload_bytes": 685, "source": "uart_proxy", "total_net_to_uart_bytes": 7312, "wall_time": "2026-11-26T04:01:09Z"}
+{"event": "stm_log", "monotonic_ns": 62602280231908, "payload_bytes": 41, "source": "uart_proxy", "text": "tls_port_recv: framed payload 685 bytes\r\n", "wall_time": "2026-11-26T04:01:09Z"}
+{"connection_id": 2, "connection_uart_to_net_bytes": 114, "event": "uart_to_net_frame", "monotonic_ns": 62602746989401, "payload_bytes": 12, "source": "uart_proxy", "total_uart_to_net_bytes": 528, "wall_time": "2026-11-26T04:01:10Z"}
+{"connection_id": 2, "connection_uart_to_net_bytes": 189, "event": "uart_to_net_frame", "monotonic_ns": 62603174010439, "payload_bytes": 75, "source": "uart_proxy", "total_uart_to_net_bytes": 603, "wall_time": "2026-11-26T04:01:10Z"}
+{"connection_id": 2, "connection_uart_to_net_bytes": 195, "event": "uart_to_net_frame", "monotonic_ns": 62603186026761, "payload_bytes": 6, "source": "uart_proxy", "total_uart_to_net_bytes": 609, "wall_time": "2026-11-26T04:01:10Z"}
+{"connection_id": 2, "connection_uart_to_net_bytes": 240, "event": "uart_to_net_frame", "monotonic_ns": 62603196316615, "payload_bytes": 45, "source": "uart_proxy", "total_uart_to_net_bytes": 654, "wall_time": "2026-11-26T04:01:10Z"}
+{"connection_id": 2, "connection_net_to_uart_bytes": 736, "event": "net_to_uart_frame", "monotonic_ns": 62603306674025, "payload_bytes": 51, "source": "uart_proxy", "total_net_to_uart_bytes": 7363, "wall_time": "2026-11-26T04:01:10Z"}
+{"event": "stm_log", "monotonic_ns": 62603321401520, "payload_bytes": 40, "source": "uart_proxy", "text": "tls_port_recv: framed payload 51 bytes\r\n", "wall_time": "2026-11-26T04:01:10Z"}
+{"event": "stm_log", "monotonic_ns": 62603321574851, "payload_bytes": 18, "source": "uart_proxy", "text": "TLS handshake OK\r\n", "wall_time": "2026-11-26T04:01:10Z"}
+{"event": "stm_log", "monotonic_ns": 62603324948964, "payload_bytes": 52, "source": "uart_proxy", "text": "MEASURE cycles tls_handshake_simpleenroll 77136768\r\n", "wall_time": "2026-11-26T04:01:10Z"}
+{"cycles": 77136768, "event": "stm_cycles", "monotonic_ns": 62603325067671, "name": "tls_handshake_simpleenroll", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:10Z"}
+{"event": "stm_log", "monotonic_ns": 62603329972265, "payload_bytes": 56, "source": "uart_proxy", "text": "MEASURE cycles tls_handshake_send_simpleenroll 1421479\r\n", "wall_time": "2026-11-26T04:01:10Z"}
+{"cycles": 1421479, "event": "stm_cycles", "monotonic_ns": 62603330094092, "name": "tls_handshake_send_simpleenroll", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:10Z"}
+{"event": "stm_log", "monotonic_ns": 62603334942463, "payload_bytes": 57, "source": "uart_proxy", "text": "MEASURE cycles tls_handshake_recv_simpleenroll 18716308\r\n", "wall_time": "2026-11-26T04:01:10Z"}
+{"cycles": 18716308, "event": "stm_cycles", "monotonic_ns": 62603335075011, "name": "tls_handshake_recv_simpleenroll", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:10Z"}
+{"event": "stm_log", "monotonic_ns": 62603337931650, "payload_bytes": 29, "source": "uart_proxy", "text": "Certificate verification OK\r\n", "wall_time": "2026-11-26T04:01:10Z"}
+{"event": "stm_log", "monotonic_ns": 62603341931858, "payload_bytes": 33, "source": "uart_proxy", "text": "Sending HTTP request headers...\r\n", "wall_time": "2026-11-26T04:01:10Z"}
+{"connection_id": 2, "connection_uart_to_net_bytes": 511, "event": "uart_to_net_frame", "monotonic_ns": 62603366980591, "payload_bytes": 271, "source": "uart_proxy", "total_uart_to_net_bytes": 925, "wall_time": "2026-11-26T04:01:10Z"}
+{"event": "stm_log", "monotonic_ns": 62603377258044, "payload_bytes": 55, "source": "uart_proxy", "text": "MEASURE cycles http_send_headers_simpleenroll 1621624\r\n", "wall_time": "2026-11-26T04:01:10Z"}
+{"cycles": 1621624, "event": "stm_cycles", "monotonic_ns": 62603377389096, "name": "http_send_headers_simpleenroll", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:10Z"}
+{"event": "stm_log", "monotonic_ns": 62603377512651, "payload_bytes": 43, "source": "uart_proxy", "text": "Sending HTTP request body (5076 bytes)...\r\n", "wall_time": "2026-11-26T04:01:10Z"}
+{"connection_id": 2, "connection_uart_to_net_bytes": 1535, "event": "uart_to_net_frame", "monotonic_ns": 62603482027933, "payload_bytes": 1024, "source": "uart_proxy", "total_uart_to_net_bytes": 1949, "wall_time": "2026-11-26T04:01:10Z"}
+{"connection_id": 2, "connection_uart_to_net_bytes": 2559, "event": "uart_to_net_frame", "monotonic_ns": 62603573047914, "payload_bytes": 1024, "source": "uart_proxy", "total_uart_to_net_bytes": 2973, "wall_time": "2026-11-26T04:01:10Z"}
+{"connection_id": 2, "connection_uart_to_net_bytes": 3583, "event": "uart_to_net_frame", "monotonic_ns": 62603663036926, "payload_bytes": 1024, "source": "uart_proxy", "total_uart_to_net_bytes": 3997, "wall_time": "2026-11-26T04:01:10Z"}
+{"connection_id": 2, "connection_uart_to_net_bytes": 4607, "event": "uart_to_net_frame", "monotonic_ns": 62603753998079, "payload_bytes": 1024, "source": "uart_proxy", "total_uart_to_net_bytes": 5021, "wall_time": "2026-11-26T04:01:11Z"}
+{"connection_id": 2, "connection_uart_to_net_bytes": 5616, "event": "uart_to_net_frame", "monotonic_ns": 62603843023654, "payload_bytes": 1009, "source": "uart_proxy", "total_uart_to_net_bytes": 6030, "wall_time": "2026-11-26T04:01:11Z"}
+{"event": "stm_log", "monotonic_ns": 62603853377106, "payload_bytes": 53, "source": "uart_proxy", "text": "MEASURE cycles http_send_body_simpleenroll 29340254\r\n", "wall_time": "2026-11-26T04:01:11Z"}
+{"cycles": 29340254, "event": "stm_cycles", "monotonic_ns": 62603853531182, "name": "http_send_body_simpleenroll", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:11Z"}
+{"event": "stm_log", "monotonic_ns": 62603853658947, "payload_bytes": 19, "source": "uart_proxy", "text": "HTTP request sent\r\n", "wall_time": "2026-11-26T04:01:11Z"}
+{"connection_id": 2, "connection_net_to_uart_bytes": 1760, "event": "net_to_uart_frame", "monotonic_ns": 62603953896188, "payload_bytes": 1024, "source": "uart_proxy", "total_net_to_uart_bytes": 8387, "wall_time": "2026-11-26T04:01:11Z"}
+{"event": "stm_log", "monotonic_ns": 62604051808825, "payload_bytes": 42, "source": "uart_proxy", "text": "tls_port_recv: framed payload 1024 bytes\r\n", "wall_time": "2026-11-26T04:01:11Z"}
+{"connection_id": 2, "connection_net_to_uart_bytes": 2784, "event": "net_to_uart_frame", "monotonic_ns": 62604152067280, "payload_bytes": 1024, "source": "uart_proxy", "total_net_to_uart_bytes": 9411, "wall_time": "2026-11-26T04:01:11Z"}
+{"event": "stm_log", "monotonic_ns": 62604249984894, "payload_bytes": 42, "source": "uart_proxy", "text": "tls_port_recv: framed payload 1024 bytes\r\n", "wall_time": "2026-11-26T04:01:11Z"}
+{"connection_id": 2, "connection_net_to_uart_bytes": 3808, "event": "net_to_uart_frame", "monotonic_ns": 62604350312005, "payload_bytes": 1024, "source": "uart_proxy", "total_net_to_uart_bytes": 10435, "wall_time": "2026-11-26T04:01:11Z"}
+{"event": "stm_log", "monotonic_ns": 62604448177040, "payload_bytes": 42, "source": "uart_proxy", "text": "tls_port_recv: framed payload 1024 bytes\r\n", "wall_time": "2026-11-26T04:01:11Z"}
+{"connection_id": 2, "connection_net_to_uart_bytes": 4832, "event": "net_to_uart_frame", "monotonic_ns": 62604548505285, "payload_bytes": 1024, "source": "uart_proxy", "total_net_to_uart_bytes": 11459, "wall_time": "2026-11-26T04:01:11Z"}
+{"event": "stm_log", "monotonic_ns": 62604646484308, "payload_bytes": 42, "source": "uart_proxy", "text": "tls_port_recv: framed payload 1024 bytes\r\n", "wall_time": "2026-11-26T04:01:11Z"}
+{"connection_id": 2, "connection_net_to_uart_bytes": 5856, "event": "net_to_uart_frame", "monotonic_ns": 62604746815984, "payload_bytes": 1024, "source": "uart_proxy", "total_net_to_uart_bytes": 12483, "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62604844820678, "payload_bytes": 42, "source": "uart_proxy", "text": "tls_port_recv: framed payload 1024 bytes\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"connection_id": 2, "connection_net_to_uart_bytes": 6880, "event": "net_to_uart_frame", "monotonic_ns": 62604945223405, "payload_bytes": 1024, "source": "uart_proxy", "total_net_to_uart_bytes": 13507, "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605043180010, "payload_bytes": 42, "source": "uart_proxy", "text": "tls_port_recv: framed payload 1024 bytes\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"connection_id": 2, "connection_net_to_uart_bytes": 7004, "event": "net_to_uart_frame", "monotonic_ns": 62605143511168, "payload_bytes": 124, "source": "uart_proxy", "total_net_to_uart_bytes": 13631, "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605163774222, "payload_bytes": 41, "source": "uart_proxy", "text": "tls_port_recv: framed payload 124 bytes\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605168943543, "payload_bytes": 40, "source": "uart_proxy", "text": "Peer closed the TLS connection cleanly\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605174957298, "payload_bytes": 57, "source": "uart_proxy", "text": "MEASURE cycles http_read_response_simpleenroll 82969576\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"cycles": 82969576, "event": "stm_cycles", "monotonic_ns": 62605175081438, "name": "http_read_response_simpleenroll", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605178935200, "payload_bytes": 46, "source": "uart_proxy", "text": "MEASURE size simpleenroll_http_response 6121\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"bytes": 6121, "event": "stm_size", "monotonic_ns": 62605179059789, "name": "simpleenroll_http_response", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605181927565, "payload_bytes": 23, "source": "uart_proxy", "text": "HTTP status code: 200\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605182929318, "payload_bytes": 15, "source": "uart_proxy", "text": "HTTP headers:\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605184930853, "payload_bytes": 17, "source": "uart_proxy", "text": "HTTP/1.1 200 OK\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605186979087, "payload_bytes": 22, "source": "uart_proxy", "text": "Content-Length: 5928\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605190944346, "payload_bytes": 35, "source": "uart_proxy", "text": "Content-Transfer-Encoding: base64\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605195944207, "payload_bytes": 61, "source": "uart_proxy", "text": "Content-Type: application/pkcs7-mime; smime-type=certs-only\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605199939531, "payload_bytes": 37, "source": "uart_proxy", "text": "Date: Thu, 26 Nov 2026 04:01:11 GMT\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605201942399, "payload_bytes": 19, "source": "uart_proxy", "text": "Connection: close\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605202095517, "payload_bytes": 2, "source": "uart_proxy", "text": "\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605205954904, "payload_bytes": 42, "source": "uart_proxy", "text": "MEASURE size simpleenroll_http_body 5928\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"bytes": 5928, "event": "stm_size", "monotonic_ns": 62605206129176, "name": "simpleenroll_http_body", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605208931544, "payload_bytes": 30, "source": "uart_proxy", "text": "HTTP body length: 5928 bytes\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605212937463, "payload_bytes": 39, "source": "uart_proxy", "text": "MEASURE size tls_tx_simpleenroll 5616\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"bytes": 5616, "event": "stm_size", "monotonic_ns": 62605213049183, "name": "tls_tx_simpleenroll", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605216965513, "payload_bytes": 44, "source": "uart_proxy", "text": "MEASURE meta tls_tx_records_simpleenroll 7\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_meta", "monotonic_ns": 62605217066550, "name": "tls_tx_records_simpleenroll", "source": "uart_proxy", "value": 7, "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605221931266, "payload_bytes": 44, "source": "uart_proxy", "text": "MEASURE meta tls_tx_frames_simpleenroll 11\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_meta", "monotonic_ns": 62605222044922, "name": "tls_tx_frames_simpleenroll", "source": "uart_proxy", "value": 11, "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605225927584, "payload_bytes": 44, "source": "uart_proxy", "text": "MEASURE meta tls_tx_partial_simpleenroll 0\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_meta", "monotonic_ns": 62605226032671, "name": "tls_tx_partial_simpleenroll", "source": "uart_proxy", "value": 0, "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605229928867, "payload_bytes": 39, "source": "uart_proxy", "text": "MEASURE size tls_rx_simpleenroll 7004\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"bytes": 7004, "event": "stm_size", "monotonic_ns": 62605230028088, "name": "tls_rx_simpleenroll", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605233932020, "payload_bytes": 45, "source": "uart_proxy", "text": "MEASURE meta tls_rx_records_simpleenroll 12\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_meta", "monotonic_ns": 62605234048078, "name": "tls_rx_records_simpleenroll", "source": "uart_proxy", "value": 12, "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605237933880, "payload_bytes": 43, "source": "uart_proxy", "text": "MEASURE meta tls_rx_frames_simpleenroll 9\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_meta", "monotonic_ns": 62605238042417, "name": "tls_rx_frames_simpleenroll", "source": "uart_proxy", "value": 9, "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605241931165, "payload_bytes": 44, "source": "uart_proxy", "text": "MEASURE meta tls_rx_partial_simpleenroll 0\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_meta", "monotonic_ns": 62605242025612, "name": "tls_rx_partial_simpleenroll", "source": "uart_proxy", "value": 0, "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605247928860, "payload_bytes": 49, "source": "uart_proxy", "text": "MEASURE cycles est_simpleenroll_total 203785795\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"cycles": 203785795, "event": "stm_cycles", "monotonic_ns": 62605248039283, "name": "est_simpleenroll_total", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605250930009, "payload_bytes": 37, "source": "uart_proxy", "text": "MEASURE size simpleenroll_body 5928\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"bytes": 5928, "event": "stm_size", "monotonic_ns": 62605251021602, "name": "simpleenroll_body", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605255929425, "payload_bytes": 56, "source": "uart_proxy", "text": "est_client_simpleenroll OK, PKCS#7 length = 5928 bytes\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605260924479, "payload_bytes": 46, "source": "uart_proxy", "text": "simpleenroll body (5928 bytes, showing 128):\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605265932266, "payload_bytes": 50, "source": "uart_proxy", "text": "4D 49 49 51 36 41 59 4A 4B 6F 5A 49 68 76 63 4E \r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605270927728, "payload_bytes": 50, "source": "uart_proxy", "text": "41 51 63 43 6F 49 49 51 32 54 43 43 45 4E 55 43 \r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605275922519, "payload_bytes": 50, "source": "uart_proxy", "text": "41 51 45 78 41 44 41 4C 42 67 6B 71 68 6B 69 47 \r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605280927009, "payload_bytes": 50, "source": "uart_proxy", "text": "39 77 30 42 42 77 47 67 67 68 43 37 4D 49 49 51 \r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605285928972, "payload_bytes": 50, "source": "uart_proxy", "text": "74 7A 43 43 42 79 32 67 41 77 49 42 0D 0A 41 67 \r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605289926222, "payload_bytes": 50, "source": "uart_proxy", "text": "49 51 43 75 37 74 58 72 4E 61 4A 35 65 66 35 4F \r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605294932745, "payload_bytes": 50, "source": "uart_proxy", "text": "4A 4D 73 61 65 2B 63 7A 41 4C 42 67 6C 67 68 6B \r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605299909488, "payload_bytes": 50, "source": "uart_proxy", "text": "67 42 5A 51 4D 45 41 78 45 77 47 7A 45 5A 4D 42 \r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605327956034, "payload_bytes": 51, "source": "uart_proxy", "text": "MEASURE cycles cms_response_base64_decode 1108858\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"cycles": 1108858, "event": "stm_cycles", "monotonic_ns": 62605328101613, "name": "cms_response_base64_decode", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605330017291, "payload_bytes": 27, "source": "uart_proxy", "text": "MEASURE size cms_der 4332\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"bytes": 4332, "event": "stm_size", "monotonic_ns": 62605330128855, "name": "cms_der", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605334011225, "payload_bytes": 43, "source": "uart_proxy", "text": "Decoded EST PKCS#7/CMS length: 4332 bytes\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605339008991, "payload_bytes": 44, "source": "uart_proxy", "text": "decoded CMS body (4332 bytes, showing 96):\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605343999299, "payload_bytes": 50, "source": "uart_proxy", "text": "30 82 10 E8 06 09 2A 86 48 86 F7 0D 01 07 02 A0 \r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605347981354, "payload_bytes": 50, "source": "uart_proxy", "text": "82 10 D9 30 82 10 D5 02 01 01 31 00 30 0B 06 09 \r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605352944332, "payload_bytes": 50, "source": "uart_proxy", "text": "2A 86 48 86 F7 0D 01 07 01 A0 82 10 BB 30 82 10 \r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605358011297, "payload_bytes": 50, "source": "uart_proxy", "text": "B7 30 82 07 2D A0 03 02 01 02 02 10 0A EE ED 5E \r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605363011381, "payload_bytes": 50, "source": "uart_proxy", "text": "B3 5A 27 97 9F E4 E2 4C B1 A7 BE 73 30 0B 06 09 \r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605367970855, "payload_bytes": 50, "source": "uart_proxy", "text": "60 86 48 01 65 03 04 03 11 30 1B 31 19 30 17 06 \r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605372971215, "payload_bytes": 43, "source": "uart_proxy", "text": "MEASURE cycles cms_find_certificate 37794\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"cycles": 37794, "event": "stm_cycles", "monotonic_ns": 62605373110942, "name": "cms_find_certificate", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605375970021, "payload_bytes": 35, "source": "uart_proxy", "text": "MEASURE size issued_cert_der 4283\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"bytes": 4283, "event": "stm_size", "monotonic_ns": 62605376092221, "name": "issued_cert_der", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605381971649, "payload_bytes": 55, "source": "uart_proxy", "text": "Found DER certificate at offset 45, length 4283 bytes\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605382142077, "payload_bytes": 2, "source": "uart_proxy", "text": "\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605385968485, "payload_bytes": 36, "source": "uart_proxy", "text": "=== EXTRACTED CERTIFICATE INFO ===\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605391944554, "payload_bytes": 64, "source": "uart_proxy", "text": "certificate type  : X.509 with ML-DSA-44 algorithm identifiers\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605394927329, "payload_bytes": 32, "source": "uart_proxy", "text": "certificate length: 4283 bytes\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605401971437, "payload_bytes": 76, "source": "uart_proxy", "text": "note              : mbedTLS does not parse ML-DSA X.509 OIDs in this build\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605407994699, "payload_bytes": 2, "source": "uart_proxy", "text": "\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605411951168, "payload_bytes": 35, "source": "uart_proxy", "text": "=== EXTRACTED CERTIFICATE PEM ===\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605413970460, "payload_bytes": 29, "source": "uart_proxy", "text": "-----BEGIN CERTIFICATE-----\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605420936288, "payload_bytes": 66, "source": "uart_proxy", "text": "MIIQtzCCBy2gAwIBAgIQCu7tXrNaJ5ef5OJMsae+czALBglghkgBZQMEAxEwGzEZ\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605426969575, "payload_bytes": 66, "source": "uart_proxy", "text": "MBcGA1UEAxMQTUwtRFNBLTQ0IEVTVCBDQTAeFw0yNjExMjYwNDAxMTFaFw0yNjEx\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605433023239, "payload_bytes": 66, "source": "uart_proxy", "text": "MjYwNTAxMTFaMBQxEjAQBgNVBAMTCWRldmljZS0wMTCCBTIwCwYJYIZIAWUDBAMR\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605438978983, "payload_bytes": 66, "source": "uart_proxy", "text": "A4IFIQDYNDsXFF6N30FJTtS+gtxBqn52OSbwU89P4ojohSztmdiuRM3BuZ2Bd7oz\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605444974857, "payload_bytes": 66, "source": "uart_proxy", "text": "lbEG4CwkgSe961XW1Ob4HCdflISG7Lfc60lVjYKYlgYYWUn9Uj5J+Qpc9Skup0T6\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605451972000, "payload_bytes": 66, "source": "uart_proxy", "text": "tlO0VO6BDLJZweUZXqo0GsKtX3B7h1D43oN1byyJU9oUOdoHuK//iLPRBYh3YGHH\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605457936939, "payload_bytes": 66, "source": "uart_proxy", "text": "LabtBUi/BLZsh7z63MSIqvf0cq2ihwpNy1QKpYHIX9B5yNvmajb5BFw2QGL7ldOV\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605463974721, "payload_bytes": 66, "source": "uart_proxy", "text": "iY4g26g0GxBH8K3Her77AVyRcZut+Ou2MXv0Dep+WPbcHBKa9/YwmT3LrBklCKfk\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605469937610, "payload_bytes": 66, "source": "uart_proxy", "text": "O582osGk/YlpqqRh4CZ15WrNv6GoLf/4JPFOiyVeFUBPaSmJ8imxPwbIhmyjs9DH\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605475971829, "payload_bytes": 66, "source": "uart_proxy", "text": "1q+37Xnr6R2EC2bhwPZXriS9t4i+7bCR9W9JYk7wPTSOptsvcGnDOBe8zqxoooW5\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605482957713, "payload_bytes": 66, "source": "uart_proxy", "text": "noALAOMKiXq3ttcKTKOoIaI3fjbuqxKhaM89/dVCWC/H9XzljrBZTfCSvWaELE8v\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605488926648, "payload_bytes": 66, "source": "uart_proxy", "text": "gr7XX9e0B6nToUnov3SpdaL8liGlv4XbL8E1EQ17e2KGCy8Xme8n3/s+LTidZ80f\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605494922416, "payload_bytes": 66, "source": "uart_proxy", "text": "ibSpOgFwR5079cKnQNtkni/MNyZ/xRNZWZ34EK8qhJLq+vLga2A0FY84yk4mmEC5\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605500957955, "payload_bytes": 66, "source": "uart_proxy", "text": "wr3yFNoTitrZULDzDQySYB794qVmeNpukO7TfnC1IT0z4azcz2oCxirYbduFn1jh\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605506959401, "payload_bytes": 66, "source": "uart_proxy", "text": "89YdWePEVdgyr/g/cbI/fatvUyjUXDWvwbS/Lbr6OkI+a+7C0joivReDBCUqYz6n\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605512956275, "payload_bytes": 66, "source": "uart_proxy", "text": "LJLCTHPusKBByw7CL/WFTifzX+fOE6nZItyIByIR64THNs2DgQ/VGqQCU2065zO+\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605519946591, "payload_bytes": 66, "source": "uart_proxy", "text": "G6+w/SvVVImFmdXnBgRJ96dQKQ4zIyzNtNSMQd0IkxDaGN716oljfh+7SnQ5PX7t\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605525928325, "payload_bytes": 66, "source": "uart_proxy", "text": "ibx+4Q1OeMHacca/u/xVLV4U2jPwXIYKrLy6u/a11EzYnF+37ZDnuh9ZWLqtB4TJ\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605531956285, "payload_bytes": 66, "source": "uart_proxy", "text": "Y5KpPRlOz+xd2ihdgg+InsZxu2Ss2LwlY4YiYdbrZ1L1Q01I18LFW/+4BqO/tDBH\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605537939872, "payload_bytes": 66, "source": "uart_proxy", "text": "tkaf4MHQlQ+DAljsVWVcOaPqjF+K4+03+dYwFXiGYcj+3AHTS2ljBAelihCFT7Pq\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605543939666, "payload_bytes": 66, "source": "uart_proxy", "text": "mnXkit3kCL5l7eBZ9PGmjhL53qTKSFOLu4XW460n3T4wLuwoyVwQaubd+sibRW29\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605550988276, "payload_bytes": 66, "source": "uart_proxy", "text": "Px4Lue6BLxPheYzhZ9qduYIwpfTDx7NORQxOmPhWwMyqHo1vdErMB6clQBrov2Z7\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605556959067, "payload_bytes": 66, "source": "uart_proxy", "text": "CI82TeC5/TUl+W0uugZik4WIcoQStbYOJWUPayC12rxpYREB1aO8qRwP22dDlsuN\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605562958504, "payload_bytes": 66, "source": "uart_proxy", "text": "QYq4rondYCOFN36wP3DVCHWB9kjHnukfWyWYVnBw1yf+6YFdNzR8g8XWn8imuPWO\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605568955304, "payload_bytes": 66, "source": "uart_proxy", "text": "QssBJ0R/CkT4Vl0j2QeDWL/ZhfpdE8q1ITMiR2JMxmM9V28APFCD4y3M/bQNNHsa\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605574946990, "payload_bytes": 66, "source": "uart_proxy", "text": "a6wYzF4EEmWYFMuisugKwwNJdVTU4Ht1WLfGubeJ15PS84QEOvLRnmSBxDpyS5Np\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605580957051, "payload_bytes": 66, "source": "uart_proxy", "text": "1TVrLBK+teBRxrEbPGhdH0hsiA35nr4Ma+BmAcFoopGfYUmHJlxsLVVlAC+YVX9n\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605587952055, "payload_bytes": 66, "source": "uart_proxy", "text": "zsLNY4ACi5bKG83wUK4/+DvkQAze2mU8A3DOT8TZU72ciQljIGmbKzfzGvndTL36\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605593947940, "payload_bytes": 66, "source": "uart_proxy", "text": "+n6blmbiEsZqJKoUtP0MFqj1KMpaX7dfYIqYWGomy80IykJE8HaimysmXjTPAVYv\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605599933123, "payload_bytes": 66, "source": "uart_proxy", "text": "oiNOdqIrJFOFezgthMkBloctgpvjabGRyMmUHLI1PaLPQ12QM/8Hc35pBob+zYL/\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605605935556, "payload_bytes": 66, "source": "uart_proxy", "text": "MSfEok+P9U8/kk/ua2U/OQVmfgRRo4IBfDCCAXgwKQYDVR0OBCIEILyNY9SbNCVw\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605611930841, "payload_bytes": 66, "source": "uart_proxy", "text": "szgkhC5nHDpyoor1UKHFt2Yp/nYZbYWQMB8GA1UdIwQYMBaAFGpSSUi2QPNdcHzH\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605618932478, "payload_bytes": 66, "source": "uart_proxy", "text": "m2BlPYxx8zILMHMGCCsGAQUFBwEBBGcwZTA0BggrBgEFBQcwAYYoaHR0cDovL2Rl\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605624930957, "payload_bytes": 66, "source": "uart_proxy", "text": "di5sYW1hc3N1LnRlc3Q6ODA4MC9hcGkvdmEvb2NzcDAtBggrBgEFBQcwAYYhaHR0\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605630931471, "payload_bytes": 66, "source": "uart_proxy", "text": "cDovL2xvY2FsaG9zdDo4MDgwL2FwaS92YS9vY3NwMIG0BgNVHR8EgawwgakwVqBU\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605636938877, "payload_bytes": 66, "source": "uart_proxy", "text": "oFKGUGh0dHA6Ly9kZXYubGFtYXNzdS50ZXN0OjgwODAvYXBpL3ZhL2NybC82YTUy\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605642931981, "payload_bytes": 66, "source": "uart_proxy", "text": "NDk0OGI2NDBmMzVkNzA3Y2M3OWI2MDY1M2Q4YzcxZjMzMjBiME+gTaBLhklodHRw\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605648977765, "payload_bytes": 66, "source": "uart_proxy", "text": "Oi8vbG9jYWxob3N0OjgwODAvYXBpL3ZhL2NybC82YTUyNDk0OGI2NDBmMzVkNzA3\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605655976726, "payload_bytes": 66, "source": "uart_proxy", "text": "Y2M3OWI2MDY1M2Q4YzcxZjMzMjBiMAsGCWCGSAFlAwQDEQOCCXUAN8w3VMZp0n2m\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605661972349, "payload_bytes": 66, "source": "uart_proxy", "text": "vxQ4tevTAp0c6PvL2z0gxID8b6iley1LV9/l3eto7L04p94iv7viNvi8+Ree24gI\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605667953840, "payload_bytes": 66, "source": "uart_proxy", "text": "MhRRxU+/vZRrzpHHxkRZrJ/Wbhj8vnfgg/2AaeGvJW0GW+uH8KZz8JeHXWlp4hb2\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605673971749, "payload_bytes": 66, "source": "uart_proxy", "text": "2wOEnXYB+5iaZwo/Itwfg/aTEu42TwPifeKpsBDB/u/LvfQK19oqos0PaR6UHUXg\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605679941088, "payload_bytes": 66, "source": "uart_proxy", "text": "gcivziRenK7t9Y3jOeG9D3fKtet8E/55NLFevKmOyq1+sIQ1ZD4G4hLj4P07V0Px\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605686975943, "payload_bytes": 66, "source": "uart_proxy", "text": "q2C9ijtDCLdLtWLWdcYbG9DY5/NIlRlKe7neYC1c/bMSq2p3+BCfMtF4mYVYPeQj\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605692974911, "payload_bytes": 66, "source": "uart_proxy", "text": "pZahBxDJ7xVaiZb7S8EfxRu+6879d9ElmtElXQqjLLKaTN13uZ8jxc7cM7VLq/87\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605698975379, "payload_bytes": 66, "source": "uart_proxy", "text": "V2oM1631Xq+r4YSdOUS3yengxqVgUo4KzqQkbuZ5uNHi41NkCEJOhs9O6U5yFFiW\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605704974998, "payload_bytes": 66, "source": "uart_proxy", "text": "QgMvRE8wB85DiUSeNBNFYyjPdouS+UD6te7QitPH31CCkA0Nk9/phkiP+kp4tgNY\r\n", "wall_time": "2026-11-26T04:01:12Z"}
+{"event": "stm_log", "monotonic_ns": 62605710954032, "payload_bytes": 66, "source": "uart_proxy", "text": "YnSNIZqEUdh71srSIueotQV1wc148HJdDi63B2SDPAAegDRqAf9EqqB12JZsn5m5\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605717975475, "payload_bytes": 66, "source": "uart_proxy", "text": "17t9Fkhw5deXfdy3LMB0ssjGW1JONHFoiez6IJBmE5dPKwCec7JO/PSIzOU60eED\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605724007392, "payload_bytes": 66, "source": "uart_proxy", "text": "uHTecDXblTMFQKL2PQsTX3oe0JKIL9jVS2AjFCmr3iulzfZSAeK8dZdpkFdiV1re\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605729936495, "payload_bytes": 66, "source": "uart_proxy", "text": "p2MGCO5XVwkMf/Lpd5HhTqh6dpOaFvGlls2KWvzobehfGKq8gqd/4u+o+tTu3ASW\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605735962963, "payload_bytes": 66, "source": "uart_proxy", "text": "M5Rc0IcH0WlbHtzxOghTrGgPcwn7lhI1U4sCERt2rGcdPZ0pGtC4hNoB1J+aK+T2\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605741992832, "payload_bytes": 66, "source": "uart_proxy", "text": "arCkuBDeMaEuaZwYuJukVNaBVu/N6WAurbEZHAndbghG8R69PEORq+yxi9F1AlH9\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605747911649, "payload_bytes": 66, "source": "uart_proxy", "text": "NsUiDojV4uBiPAo+D1TqXSLUAicNLksb40ZIGEDmX8vzLG9T0BZsf0r2GLIm6Dbz\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605754931570, "payload_bytes": 66, "source": "uart_proxy", "text": "766zV5gJqvsjz/NEJoB/+79g5XSza6bhNYaYI5sG3+39qM8N33dGc+A3ujXyXIgt\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605760925785, "payload_bytes": 66, "source": "uart_proxy", "text": "lb8Ju5S+H2bRsu8uQAVue1jqcYx9ikJDg7r7kXXmYRJ773t4Y9HPuJzBJf5z84Z8\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605766934347, "payload_bytes": 66, "source": "uart_proxy", "text": "cGX4GvGTOTlTp9btQr95TX8OTJD6ed1AESExXucYos3x/R+B8EYFYcLtsJCoPP8A\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605772929072, "payload_bytes": 66, "source": "uart_proxy", "text": "3XMDRuJWCh4zp6Fn2prANUDQBB7beO/qT4goq6dxv/rGY7dK4Qc11JWZoRlNHfMH\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605778945078, "payload_bytes": 66, "source": "uart_proxy", "text": "xafNgzui/ax7AvI7zd6Z88p7+Dk0NIGkWoQPukwO/H2kFpjwUG1wBzquKX7D/LNt\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605785938068, "payload_bytes": 66, "source": "uart_proxy", "text": "2lQHixeJlibmyh78pbk8X/E+aRLXpgycsg4G8aDGfQldnMQtFmT8nUzSKBO20Rmo\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605791934208, "payload_bytes": 66, "source": "uart_proxy", "text": "W90C8dswGQ7L4Ld/1Htrf+dT8pm2Xhi2/PQol/lrdH2f9/rV3N9zXVelSZ8V9MTA\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605797936766, "payload_bytes": 66, "source": "uart_proxy", "text": "CvndLSUWwf64BS+5wn2OscHFBNA+ZSOhOeLHe3wAp+sbjf9sGArlPhGqGaWr0XEf\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605803938456, "payload_bytes": 66, "source": "uart_proxy", "text": "uCof6tvoJNi8U5+u3dB5BPVIsI1sDI9WYsLOA9lC0Fi3u3biz28f1ounjU24uPV+\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605809970622, "payload_bytes": 66, "source": "uart_proxy", "text": "wNLKObcnicybZCPUgVzoxP2141m5vtvOUDyk9CmRywCmXTvlBG5xcYWI0j4bO41s\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605815942268, "payload_bytes": 66, "source": "uart_proxy", "text": "3VpYYje/R/Bi2764d9ThLp5SiT5POPxisEspscq/2cPrMSRed1OuLF8tbP5txMZV\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605822929040, "payload_bytes": 66, "source": "uart_proxy", "text": "EiMFLZpeU4lyOVKEsw/wxL3jxa40sIfu4hfTHoXG05cs0G1lRGozEKSLGRTM7FmQ\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605828966881, "payload_bytes": 66, "source": "uart_proxy", "text": "dWum1yzrWQUzPnx7+0LNe1GIl+MWYmCGdl5WwBE9mt/pH53pi2KyPSGeF7jUpAmd\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605834970733, "payload_bytes": 66, "source": "uart_proxy", "text": "G1KwEdRnpFb26PYaWdNs3AMF52UDnsqsVW3wPt9qkSeELOk/0ptUigHz9MysKtEb\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605840937023, "payload_bytes": 66, "source": "uart_proxy", "text": "ApbulbJ3cxAGsUcxC7FkMaLV/85vOlGxNL2JbR7qYvTIAwZ/O31JKbPtMAEAWEZC\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605846930703, "payload_bytes": 66, "source": "uart_proxy", "text": "14ykDMjMb+FJPBXFnisKuMcQ97yHUzTdSVyPpHWLju0JWCoUcQCTBlDMiAuZFzod\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605853964145, "payload_bytes": 66, "source": "uart_proxy", "text": "K6dgUJsJKKv63uac8iEF5bY0viNPhPhg3x7N28QEaoR7JNbCPJi2uHdoBQEszmQR\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605859941566, "payload_bytes": 66, "source": "uart_proxy", "text": "I+yu56ye/XbeGJCPQjSRlaFN/H26MqSrGkd18VlNovSH1fCERYNgw4yeBQJlJSxy\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605865965380, "payload_bytes": 66, "source": "uart_proxy", "text": "1Dznroki55xF2+vslggGMaD1jSpXkMWZnRmeyLIPuN/xcTE1CduYOCSNEBiDrd/M\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605871946529, "payload_bytes": 66, "source": "uart_proxy", "text": "sIGs3AgMZpFHCcuBhK12xoLnjc/2lJXbEit6Tc2N4ud1aUZbnv4FRBKJGAYaqVkP\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605877959766, "payload_bytes": 66, "source": "uart_proxy", "text": "Ro9YxvsOWXxOC0lMWYFOugZGtaQqSf4PmHK6ucqNhr8nTCNpAAzpFFTUHDSGEiB/\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605884933533, "payload_bytes": 66, "source": "uart_proxy", "text": "XrfC9tE1r/Y+1mSKfafAZwD0oVa2MAmAVmxkB5ezyeFhtkdlhBekaIAVcMs8Pfxc\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605891955359, "payload_bytes": 66, "source": "uart_proxy", "text": "ehkGOMzevzTRaC1JFgyL8GssaqgLlLDI3iWkqHAL2hrWaWeDCDtQg7/hA+zpWBa8\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605896928238, "payload_bytes": 66, "source": "uart_proxy", "text": "w8WWUHJg4Y67Z3gUkTOCeuPgjhbH5rYggNsLv0dYSZ1nZXt6TAJfsr7shvTRXO8k\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605902953233, "payload_bytes": 66, "source": "uart_proxy", "text": "8UqVKSMqAYf6TOx0iZbXIqdi+KDsoem4CKNTMVR8jYQUedvLGUL6/VTmyd+vTaf+\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605908935942, "payload_bytes": 66, "source": "uart_proxy", "text": "HaSxQncbG1Ccxqnnba1QXGhe9hSDPeV/e3qczLX/qnYf1djrLYcd0Vb9EG3QDyEa\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605914933949, "payload_bytes": 66, "source": "uart_proxy", "text": "6p0g3BC1kf+69cKXF5YhR1K8aCeD0PfZkkVR1Mivk+LgV8aD6/RoAzwgxIB/T0NU\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605921930610, "payload_bytes": 66, "source": "uart_proxy", "text": "SyV93Q+RNlcqK7fLHiamLVSBeecBOQvmlH8ydGr5kR224lqRrHuHTxUnBPgNuOqL\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605927933084, "payload_bytes": 66, "source": "uart_proxy", "text": "sksK8ZSTXMkGXm9+IflqhF4qz1bVq+PlVmouz8NRtuWoJU+6qlU2vQIjNmkUeNm6\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605933928973, "payload_bytes": 66, "source": "uart_proxy", "text": "Q63egB1WvFFlKWpDI3+TmpCsAhjPLIaoe9ropaPf+agy+B9vokPrtNi9qsxKkBOd\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605939930492, "payload_bytes": 66, "source": "uart_proxy", "text": "6vRkkpYrjwaEhzFHbeG3w0Q5Q43gzSn02H0kRmRe0bQa7tfe8/BhQJjeqDuRHYsr\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605945938386, "payload_bytes": 66, "source": "uart_proxy", "text": "JFj5Z01z0wZPwmMpfUTl+tLFzxvufjkA3SA8uqOyJEphz+YHe4TAFXGkGTtUYSNg\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605952936616, "payload_bytes": 66, "source": "uart_proxy", "text": "CiQ/YcMCPQ86gHa4wxclcJZi8f+FWib5ieasv0oHtgG8SXhBiERJjiZfOoCVWaMU\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605958931216, "payload_bytes": 66, "source": "uart_proxy", "text": "a92N5RgImOnFFGQly7L4vTEFIkibHnoABBMbITQ2Qm2Hl6O5wePw9goUFhguLzY6\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605964954221, "payload_bytes": 66, "source": "uart_proxy", "text": "P0lYXV59n63Y4xEaKUJcZImRmJuoz/ISRU1SY291gZKeoLLTAAAAAAAAAAAAAAAA\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605966949255, "payload_bytes": 18, "source": "uart_proxy", "text": "AAAAAAAAABEjMD0=\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605968953539, "payload_bytes": 27, "source": "uart_proxy", "text": "-----END CERTIFICATE-----\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605974927915, "payload_bytes": 40, "source": "uart_proxy", "text": "MEASURE size est_stack_high_water 8332\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"bytes": 8332, "event": "stm_size", "monotonic_ns": 62605975051927, "name": "est_stack_high_water", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605978935230, "payload_bytes": 40, "source": "uart_proxy", "text": "MEASURE size est_heap_high_water 73612\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"bytes": 73612, "event": "stm_size", "monotonic_ns": 62605979040671, "name": "est_heap_high_water", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605982924031, "payload_bytes": 37, "source": "uart_proxy", "text": "MEASURE size est_unmarked_gap 24984\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"bytes": 24984, "event": "stm_size", "monotonic_ns": 62605983014584, "name": "est_unmarked_gap", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605983125133, "payload_bytes": 2, "source": "uart_proxy", "text": "\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62605986930181, "payload_bytes": 36, "source": "uart_proxy", "text": "=== STEP 4: CMS PQC self-tests ===\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"connection_id": 2, "event": "net_to_uart_eof", "monotonic_ns": 62606087348641, "source": "uart_proxy", "wall_time": "2026-11-26T04:01:13Z"}
+{"connection_id": 2, "duration_ns": 4020183265, "event": "disconnect", "monotonic_ns": 62606087499381, "net_to_uart_bytes": 7004, "notify_uart": true, "source": "uart_proxy", "uart_to_net_bytes": 5616, "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62606157981285, "payload_bytes": 50, "source": "uart_proxy", "text": "MEASURE cycles cms_signed_mldsa_keypair 10493006\r\n", "wall_time": "2026-11-26T04:01:13Z"}
+{"cycles": 10493006, "event": "stm_cycles", "monotonic_ns": 62606158148310, "name": "cms_signed_mldsa_keypair", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:13Z"}
+{"event": "stm_log", "monotonic_ns": 62608252425526, "payload_bytes": 48, "source": "uart_proxy", "text": "MEASURE cycles cms_signed_mldsa_sign 131328562\r\n", "wall_time": "2026-11-26T04:01:15Z"}
+{"cycles": 131328562, "event": "stm_cycles", "monotonic_ns": 62608252580657, "name": "cms_signed_mldsa_sign", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:15Z"}
+{"event": "stm_log", "monotonic_ns": 62608254982754, "payload_bytes": 46, "source": "uart_proxy", "text": "MEASURE size cms_signed_mldsa_signature 2420\r\n", "wall_time": "2026-11-26T04:01:15Z"}
+{"bytes": 2420, "event": "stm_size", "monotonic_ns": 62608255105941, "name": "cms_signed_mldsa_signature", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:15Z"}
+{"event": "stm_log", "monotonic_ns": 62608259009492, "payload_bytes": 42, "source": "uart_proxy", "text": "MEASURE cycles cms_signed_assemble 11911\r\n", "wall_time": "2026-11-26T04:01:15Z"}
+{"cycles": 11911, "event": "stm_cycles", "monotonic_ns": 62608259122055, "name": "cms_signed_assemble", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:15Z"}
+{"event": "stm_log", "monotonic_ns": 62608261978346, "payload_bytes": 34, "source": "uart_proxy", "text": "MEASURE size cms_signed_der 2553\r\n", "wall_time": "2026-11-26T04:01:15Z"}
+{"bytes": 2553, "event": "stm_size", "monotonic_ns": 62608262100888, "name": "cms_signed_der", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:15Z"}
+{"event": "stm_log", "monotonic_ns": 62608266974744, "payload_bytes": 49, "source": "uart_proxy", "text": "MEASURE cycles cms_signed_parse_signature 17307\r\n", "wall_time": "2026-11-26T04:01:15Z"}
+{"cycles": 17307, "event": "stm_cycles", "monotonic_ns": 62608267094060, "name": "cms_signed_parse_signature", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:15Z"}
+{"event": "stm_log", "monotonic_ns": 62608513023311, "payload_bytes": 49, "source": "uart_proxy", "text": "MEASURE cycles cms_signed_mldsa_verify 15156894\r\n", "wall_time": "2026-11-26T04:01:15Z"}
+{"cycles": 15156894, "event": "stm_cycles", "monotonic_ns": 62608513179345, "name": "cms_signed_mldsa_verify", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:15Z"}
+{"event": "stm_log", "monotonic_ns": 62608517017264, "payload_bytes": 43, "source": "uart_proxy", "text": "MEASURE cycles cms_signed_total 158923338\r\n", "wall_time": "2026-11-26T04:01:15Z"}
+{"cycles": 158923338, "event": "stm_cycles", "monotonic_ns": 62608517133447, "name": "cms_signed_total", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:15Z"}
+{"event": "stm_log", "monotonic_ns": 62608522970072, "payload_bytes": 63, "source": "uart_proxy", "text": "CMS SignedData ML-DSA-44 self-test OK (cms_der=2553 sig=2420)\r\n", "wall_time": "2026-11-26T04:01:15Z"}
+{"event": "stm_log", "monotonic_ns": 62608564976870, "payload_bytes": 52, "source": "uart_proxy", "text": "MEASURE cycles cms_enveloped_mlkem_keypair 2322631\r\n", "wall_time": "2026-11-26T04:01:15Z"}
+{"cycles": 2322631, "event": "stm_cycles", "monotonic_ns": 62608565133195, "name": "cms_enveloped_mlkem_keypair", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:15Z"}
+{"event": "stm_log", "monotonic_ns": 62608567960478, "payload_bytes": 35, "source": "uart_proxy", "text": "MEASURE size mlkem_public_key 800\r\n", "wall_time": "2026-11-26T04:01:15Z"}
+{"bytes": 800, "event": "stm_size", "monotonic_ns": 62608568120086, "name": "mlkem_public_key", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:15Z"}
+{"event": "stm_log", "monotonic_ns": 62608571970391, "payload_bytes": 36, "source": "uart_proxy", "text": "MEASURE size mlkem_secret_key 1632\r\n", "wall_time": "2026-11-26T04:01:15Z"}
+{"bytes": 1632, "event": "stm_size", "monotonic_ns": 62608572094805, "name": "mlkem_secret_key", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:15Z"}
+{"event": "stm_log", "monotonic_ns": 62608614981264, "payload_bytes": 56, "source": "uart_proxy", "text": "MEASURE cycles cms_enveloped_mlkem_encapsulate 2364982\r\n", "wall_time": "2026-11-26T04:01:15Z"}
+{"cycles": 2364982, "event": "stm_cycles", "monotonic_ns": 62608615145720, "name": "cms_enveloped_mlkem_encapsulate", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:15Z"}
+{"event": "stm_log", "monotonic_ns": 62608617975161, "payload_bytes": 35, "source": "uart_proxy", "text": "MEASURE size mlkem_ciphertext 768\r\n", "wall_time": "2026-11-26T04:01:15Z"}
+{"bytes": 768, "event": "stm_size", "monotonic_ns": 62608618097331, "name": "mlkem_ciphertext", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:15Z"}
+{"event": "stm_log", "monotonic_ns": 62608621935264, "payload_bytes": 37, "source": "uart_proxy", "text": "MEASURE size mlkem_shared_secret 32\r\n", "wall_time": "2026-11-26T04:01:15Z"}
+{"bytes": 32, "event": "stm_size", "monotonic_ns": 62608622056147, "name": "mlkem_shared_secret", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:15Z"}
+{"event": "stm_log", "monotonic_ns": 62608634980236, "payload_bytes": 52, "source": "uart_proxy", "text": "MEASURE cycles cms_enveloped_kdf_originator 544282\r\n", "wall_time": "2026-11-26T04:01:15Z"}
+{"cycles": 544282, "event": "stm_cycles", "monotonic_ns": 62608635133924, "name": "cms_enveloped_kdf_originator", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:15Z"}
+{"event": "stm_log", "monotonic_ns": 62608640973330, "payload_bytes": 52, "source": "uart_proxy", "text": "MEASURE cycles cms_enveloped_aes_gcm_encrypt 21117\r\n", "wall_time": "2026-11-26T04:01:15Z"}
+{"cycles": 21117, "event": "stm_cycles", "monotonic_ns": 62608641092766, "name": "cms_enveloped_aes_gcm_encrypt", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:15Z"}
+{"event": "stm_log", "monotonic_ns": 62608644974161, "payload_bytes": 49, "source": "uart_proxy", "text": "MEASURE size cms_enveloped_encrypted_content 48\r\n", "wall_time": "2026-11-26T04:01:15Z"}
+{"bytes": 48, "event": "stm_size", "monotonic_ns": 62608645094820, "name": "cms_enveloped_encrypted_content", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:15Z"}
+{"event": "stm_log", "monotonic_ns": 62608649971716, "payload_bytes": 50, "source": "uart_proxy", "text": "MEASURE cycles cms_enveloped_aes_gcm_params 1418\r\n", "wall_time": "2026-11-26T04:01:15Z"}
+{"cycles": 1418, "event": "stm_cycles", "monotonic_ns": 62608650097251, "name": "cms_enveloped_aes_gcm_params", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:15Z"}
+{"event": "stm_log", "monotonic_ns": 62608654953826, "payload_bytes": 45, "source": "uart_proxy", "text": "MEASURE cycles cms_enveloped_assemble 12656\r\n", "wall_time": "2026-11-26T04:01:15Z"}
+{"cycles": 12656, "event": "stm_cycles", "monotonic_ns": 62608655094244, "name": "cms_enveloped_assemble", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:15Z"}
+{"event": "stm_log", "monotonic_ns": 62608657972726, "payload_bytes": 36, "source": "uart_proxy", "text": "MEASURE size cms_enveloped_der 969\r\n", "wall_time": "2026-11-26T04:01:15Z"}
+{"bytes": 969, "event": "stm_size", "monotonic_ns": 62608658092553, "name": "cms_enveloped_der", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:15Z"}
+{"event": "stm_log", "monotonic_ns": 62608662977113, "payload_bytes": 52, "source": "uart_proxy", "text": "MEASURE cycles cms_enveloped_parse_ciphertext 2046\r\n", "wall_time": "2026-11-26T04:01:15Z"}
+{"cycles": 2046, "event": "stm_cycles", "monotonic_ns": 62608663109441, "name": "cms_enveloped_parse_ciphertext", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:15Z"}
+{"event": "stm_log", "monotonic_ns": 62608668974826, "payload_bytes": 60, "source": "uart_proxy", "text": "MEASURE cycles cms_enveloped_parse_encrypted_content 23315\r\n", "wall_time": "2026-11-26T04:01:15Z"}
+{"cycles": 23315, "event": "stm_cycles", "monotonic_ns": 62608669103335, "name": "cms_enveloped_parse_encrypted_content", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:15Z"}
+{"event": "stm_log", "monotonic_ns": 62608712972243, "payload_bytes": 56, "source": "uart_proxy", "text": "MEASURE cycles cms_enveloped_mlkem_decapsulate 2454108\r\n", "wall_time": "2026-11-26T04:01:16Z"}
+{"cycles": 2454108, "event": "stm_cycles", "monotonic_ns": 62608713132778, "name": "cms_enveloped_mlkem_decapsulate", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:16Z"}
+{"event": "stm_log", "monotonic_ns": 62608727015800, "payload_bytes": 51, "source": "uart_proxy", "text": "MEASURE cycles cms_enveloped_kdf_recipient 544469\r\n", "wall_time": "2026-11-26T04:01:16Z"}
+{"cycles": 544469, "event": "stm_cycles", "monotonic_ns": 62608727147413, "name": "cms_enveloped_kdf_recipient", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:16Z"}
+{"event": "stm_log", "monotonic_ns": 62608732019528, "payload_bytes": 52, "source": "uart_proxy", "text": "MEASURE cycles cms_enveloped_aes_gcm_decrypt 21232\r\n", "wall_time": "2026-11-26T04:01:16Z"}
+{"cycles": 21232, "event": "stm_cycles", "monotonic_ns": 62608732136341, "name": "cms_enveloped_aes_gcm_decrypt", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:16Z"}
+{"event": "stm_log", "monotonic_ns": 62608736011420, "payload_bytes": 40, "source": "uart_proxy", "text": "ML-KEM-512 keypair OK (pk=800 sk=1632)\r\n", "wall_time": "2026-11-26T04:01:16Z"}
+{"event": "stm_log", "monotonic_ns": 62608741019550, "payload_bytes": 58, "source": "uart_proxy", "text": "ML-KEM-512 encapsulation/decapsulation OK (ct=768 ss=32)\r\n", "wall_time": "2026-11-26T04:01:16Z"}
+{"event": "stm_log", "monotonic_ns": 62608749970733, "payload_bytes": 95, "source": "uart_proxy", "text": "CMS EnvelopedData ML-KEM-512 + AES-128-GCM self-test OK (cms_der=969 payload=32 encrypted=48)\r\n", "wall_time": "2026-11-26T04:01:16Z"}
+{"event": "stm_log", "monotonic_ns": 62608754939640, "payload_bytes": 45, "source": "uart_proxy", "text": "MEASURE cycles cms_enveloped_total 14290334\r\n", "wall_time": "2026-11-26T04:01:16Z"}
+{"cycles": 14290334, "event": "stm_cycles", "monotonic_ns": 62608755064105, "name": "cms_enveloped_total", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:16Z"}
+{"event": "stm_log", "monotonic_ns": 62608758933390, "payload_bytes": 51, "source": "uart_proxy", "text": "MEASURE cycles cms_pqc_self_tests_total 174116831\r\n", "wall_time": "2026-11-26T04:01:16Z"}
+{"cycles": 174116831, "event": "stm_cycles", "monotonic_ns": 62608759036114, "name": "cms_pqc_self_tests_total", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:16Z"}
+{"event": "stm_log", "monotonic_ns": 62608764977004, "payload_bytes": 41, "source": "uart_proxy", "text": "MEASURE size full_stack_high_water 8444\r\n", "wall_time": "2026-11-26T04:01:16Z"}
+{"bytes": 8444, "event": "stm_size", "monotonic_ns": 62608765105425, "name": "full_stack_high_water", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:16Z"}
+{"event": "stm_log", "monotonic_ns": 62608768976772, "payload_bytes": 41, "source": "uart_proxy", "text": "MEASURE size full_heap_high_water 73612\r\n", "wall_time": "2026-11-26T04:01:16Z"}
+{"bytes": 73612, "event": "stm_size", "monotonic_ns": 62608769094897, "name": "full_heap_high_water", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:16Z"}
+{"event": "stm_log", "monotonic_ns": 62608772976068, "payload_bytes": 38, "source": "uart_proxy", "text": "MEASURE size full_unmarked_gap 24872\r\n", "wall_time": "2026-11-26T04:01:16Z"}
+{"bytes": 24872, "event": "stm_size", "monotonic_ns": 62608773100244, "name": "full_unmarked_gap", "source": "uart_proxy", "wall_time": "2026-11-26T04:01:16Z"}
+{"event": "stm_log", "monotonic_ns": 62608773223944, "payload_bytes": 2, "source": "uart_proxy", "text": "\r\n", "wall_time": "2026-11-26T04:01:16Z"}
+{"event": "stm_log", "monotonic_ns": 62608774932577, "payload_bytes": 19, "source": "uart_proxy", "text": "EST test finished\r\n", "wall_time": "2026-11-26T04:01:16Z"}
+{"event": "lamassu_run_stop", "monotonic_ns": 62608855144518, "source": "est_cli", "wall_time": "2026-11-26T04:01:16Z"}

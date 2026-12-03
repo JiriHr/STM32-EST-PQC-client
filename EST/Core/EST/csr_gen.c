@@ -1,4 +1,5 @@
 #include "csr_gen.h"
+#include "est_profile.h"
 
 #include <string.h>
 #include <stdio.h>
@@ -25,9 +26,15 @@
  *
  * ML-DSA AlgorithmIdentifier parameters are absent.
  */
+#if EST_CLASSIC
+static const uint8_t OID_EC_PUBLIC_KEY[] = {0x2a,0x86,0x48,0xce,0x3d,0x02,0x01};
+static const uint8_t OID_P256[] = {0x2a,0x86,0x48,0xce,0x3d,0x03,0x01,0x07};
+static const uint8_t OID_ECDSA_SHA256[] = {0x2a,0x86,0x48,0xce,0x3d,0x04,0x03,0x02};
+#else
 static const uint8_t OID_MLDSA_44[] = {
     0x60, 0x86, 0x48, 0x01, 0x65, 0x03, 0x04, 0x03, 0x11
 };
+#endif
 
 /* OID: commonName = 2.5.4.3 */
 static const uint8_t OID_COMMON_NAME[] = {
@@ -138,11 +145,21 @@ static uint8_t *der_write_bit_string(uint8_t *p, const uint8_t *buf, size_t len)
     return p;
 }
 
-static uint8_t *der_write_algorithm_identifier(uint8_t *p)
+static uint8_t *der_write_algorithm_identifier(uint8_t *p, int public_key)
 {
     uint8_t *start = p;
 
+#if EST_CLASSIC
+    if (public_key) {
+        p = der_write_oid(p, OID_P256, sizeof(OID_P256));
+        p = der_write_oid(p, OID_EC_PUBLIC_KEY, sizeof(OID_EC_PUBLIC_KEY));
+    } else {
+        p = der_write_oid(p, OID_ECDSA_SHA256, sizeof(OID_ECDSA_SHA256));
+    }
+#else
+    (void)public_key;
     p = der_write_oid(p, OID_MLDSA_44, sizeof(OID_MLDSA_44));
+#endif
 
     p = der_wrap(p, 0x30, (size_t) (start - p));
     return p;
@@ -210,7 +227,7 @@ static uint8_t *der_write_subject_public_key_info(uint8_t *p,
     p = der_write_bit_string(p, pubkey, pubkey_len);
 
     /* algorithm is first */
-    p = der_write_algorithm_identifier(p);
+    p = der_write_algorithm_identifier(p, 1);
 
     p = der_wrap(p, 0x30, (size_t) (start - p));
 
@@ -295,6 +312,27 @@ int csr_build_certification_request_info(const char *common_name,
     return 0;
 }
 
+static uint8_t *der_write_signature(uint8_t *p, const uint8_t *sig, size_t len)
+{
+#if EST_CLASSIC
+    if (len != 64) return NULL;
+    /* ECDSA-Sig-Value is a sequence of two minimally encoded positive integers. */
+    uint8_t encoded[72], *q = encoded + sizeof(encoded);
+    for (int i = 1; i >= 0; --i) {
+        const uint8_t *v = sig + i * 32;
+        size_t n = 32;
+        while (n > 1 && !*v) { ++v; --n; }
+        q = der_write_raw(q, v, n);
+        if (*v & 0x80) { *--q = 0; ++n; }
+        q = der_wrap(q, 2, n);
+    }
+    q = der_wrap(q, 0x30, encoded + sizeof(encoded) - q);
+    return der_write_bit_string(p, q, encoded + sizeof(encoded) - q);
+#else
+    return der_write_bit_string(p, sig, len);
+#endif
+}
+
 int csr_assemble(const uint8_t *cri,
                  size_t cri_len,
                  const uint8_t *signature,
@@ -320,10 +358,11 @@ int csr_assemble(const uint8_t *cri,
     start = p;
 
     /* signature BIT STRING */
-    p = der_write_bit_string(p, signature, signature_len);
+    p = der_write_signature(p, signature, signature_len);
+    if (p == NULL) return -1;
 
     /* signatureAlgorithm */
-    p = der_write_algorithm_identifier(p);
+    p = der_write_algorithm_identifier(p, 0);
 
     /* certificationRequestInfo */
     p = der_write_raw(p, cri, cri_len);
@@ -380,10 +419,11 @@ int csr_generate(const char *common_name,
      */
 
     /* signature BIT STRING */
-    p = der_write_bit_string(p, signature, signature_len);
+    p = der_write_signature(p, signature, signature_len);
+    if (p == NULL) return -1;
 
     /* signatureAlgorithm */
-    p = der_write_algorithm_identifier(p);
+    p = der_write_algorithm_identifier(p, 0);
 
     /* certificationRequestInfo */
     p = der_write_certification_request_info(p, common_name, pubkey, pubkey_len);

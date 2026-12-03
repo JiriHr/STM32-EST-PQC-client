@@ -1693,7 +1693,9 @@
  *
  * Comment to disable the use of assembly code.
  */
-//#define MBEDTLS_HAVE_ASM
+#if defined(__GNUC__) && defined(__ARM_ARCH_7EM__)
+#define MBEDTLS_HAVE_ASM
+#endif
 
 /**
  * \def MBEDTLS_HAVE_SSE2
