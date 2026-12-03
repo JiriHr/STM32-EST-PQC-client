@@ -16,7 +16,7 @@ This project is an STM32WB55 EST client demo with ML-DSA-44 or ECDSA P-256 CSR g
 EST enrollment, a UART-to-TCP TLS transport proxy, and two runnable RA paths:
 
 - `adhoc`: local Python ad-hoc EST RA, fastest path for STM/client testing.
-- `lamassu`: Lamassu PQC EST flow from the `dp-lamassupqc-EST` submodule.
+- `lamassu`: Lamassu PQC EST flow from the `LamassuPQC-EST` submodule.
 
 Use `./scripts/est` for normal build, flash, setup, and run tasks. You should
 not need to open STM32CubeIDE for the usual workflow.
@@ -145,7 +145,7 @@ Required host tools depend on what you run:
 - Flashing: either `STM32_Programmer_CLI`, or `st-flash` plus `arm-none-eabi-objcopy`
 - UART proxy and ad-hoc RA: Python 3 and `pyserial`
 - Lamassu setup: Go, Docker, `curl`, `jq`
-- Lamassu source: initialized `dp-lamassupqc-EST` git submodule
+- Lamassu source: initialized `LamassuPQC-EST` git submodule
 
 Check your environment with:
 
@@ -230,7 +230,7 @@ Starts the ad-hoc RA and UART proxy, then resets the board.
 ./scripts/est lamassu-setup --alg 44
 ```
 Configures an already running Lamassu instance for the STM demo by running
-`dp-lamassupqc-EST/lamassuiot/PQCscripts/setup_stm.sh`.
+`LamassuPQC-EST/lamassuiot/PQCscripts/setup_stm.sh`.
 
 ```sh
 ./scripts/est lamassu-run --serial-port /dev/ttyACM0
@@ -295,17 +295,19 @@ EST test finished
 
 ## Run The Lamassu PQC Version
 
-Initialize the Lamassu PQC submodule if needed:
+From the firmware directory (the one containing `scripts/est`), initialize
+the Lamassu submodule. Its GitHub SSH URL uses port 443 and requires an SSH
+key with read access to `JiriHr/LamassuPQC-EST`.
 
 ```sh
-git submodule update --init --recursive
+git -C .. submodule update --init --recursive -- EST/LamassuPQC-EST
 ```
 
 Start Lamassu manually in its own terminal so the service logs and Docker
 lifecycle stay visible:
 
 ```sh
-cd dp-lamassupqc-EST/lamassuiot
+cd LamassuPQC-EST/lamassuiot
 go run ./monolithic/cmd/development/main.go
 ```
 
